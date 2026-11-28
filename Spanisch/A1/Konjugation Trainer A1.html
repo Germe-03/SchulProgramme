@@ -44,7 +44,8 @@ h1{font-size:1.25rem;margin:0;color:var(--blue)}
 .vrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .verb{font-size:2rem;font-weight:800;color:var(--blue);letter-spacing:.02em;margin:0;text-transform:uppercase}
 .badge{display:none;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
-.badge.on{display:inline-block}
+.badge.on{display:inline-block;animation:slide .35s ease}
+.badge.reg{background:var(--green-soft);color:var(--green);border-color:var(--green)}
 .mean{color:var(--muted);font-style:italic;margin:0 0 12px}
 .hint{display:none;color:var(--amber);font-style:normal;font-weight:600;margin-top:-8px}
 .hint.show{display:block;animation:slide .35s ease}
@@ -221,7 +222,7 @@ EXC.forEach(([inf,de,forms,rule])=>{
 });
 Object.keys(REG_SRC).forEach(type=>{
   REG_SRC[type].forEach(([inf,de])=>{
-    DATA[inf]={de,hint:(type==="refl"?"reflexiv, regelmässig":"regelmässig, -"+type),forms:regForms(inf,type),rule:type,exc:false};
+    DATA[inf]={de,hint:(type==="refl"?"reflexiv, Endung -ar":"Endung -"+type),forms:regForms(inf,type),rule:type,exc:false};
   });
 });
 const EXC_INF = EXC.map(v=>v[0]);
@@ -282,7 +283,7 @@ function gotoPos(p){
   const inf=order[pos], v=cv();
   $("verb").textContent=inf; $("mean").textContent=v.de;
   const hn=$("hint"); hn.textContent="Hinweis: "+v.hint; hn.classList.remove("show");
-  $("badge").classList.toggle("on",v.exc);
+  const bd=$("badge"); bd.classList.remove("on"); bd.classList.toggle("reg",!v.exc); bd.textContent=v.exc?"Ausnahme":"Regelmässig";
   const r=$("rule"); r.classList.remove("show"); r.innerHTML=RULES[v.rule];
   hidden=new Set();
   if(pos>=3){ while(hidden.size<3) hidden.add(randInt(6)); }
@@ -399,7 +400,13 @@ function reveal(el,ans){
 /* ---------- Tipps ---------- */
 function tipFill(){
   if(solved) return;
-  // Erster Tipp: Hinweis zur Verbart, z. B. (o → ue) oder regelmässig, -ar
+  // 1. Tipp: Ausnahme oder regelmässig? (Schild)
+  if(!$("badge").classList.contains("on")){
+    $("badge").classList.add("on"); helped=true;
+    setMsg("Erster Tipp: Das Schild zeigt, ob das Verb eine Ausnahme ist. Noch ein Tipp zeigt den Hinweis zur Verbart. Dieses Verb zählt nicht für die Serie.","info");
+    return;
+  }
+  // 2. Tipp: Hinweis zur Verbart, z. B. (o → ue) oder Endung -ar
   if(cv().hint && !$("hint").classList.contains("show")){
     $("hint").classList.add("show"); helped=true;
     setMsg("Hinweis eingeblendet. Noch ein Tipp füllt eine zufällige Lücke. Dieses Verb zählt nicht für die Serie.","info");
@@ -430,7 +437,7 @@ function showSolution(){
     if(!inputs[k].classList.contains("hint")) reveal(inputs[k],forms[k]);
     if(pronInputs[k] && !pronInputs[k].classList.contains("hint")) reveal(pronInputs[k],PRON[k]);
   }
-  $("rule").classList.add("show"); if(cv().hint) $("hint").classList.add("show");
+  $("rule").classList.add("show"); $("badge").classList.add("on"); if(cv().hint) $("hint").classList.add("show");
   helped=true; solved=true; streak=0; flashStreak();
   const inf=order[pos]; if(!done[inf]) done[inf]="helped";
   lockAll(); $("bSolve").disabled=true;
