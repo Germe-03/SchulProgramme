@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagesablauf üben</title>
+<!-- Erzeugt aus _bausteine/vorlage.html + Daten-Datei mit build.py. Nicht von Hand ändern. -->
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1b2433; --muted:#5d6b82; --line:#d9e0ec;
+  --blue:#1f3a5f; --blue-soft:#eaf0f8; --green:#1e8a4c; --green-soft:#dff5e8;
+  --red:#c0392b; --red-soft:#fde4e1; --amber:#b9770e; --amber-soft:#fdf0d5; --accent:#2f6fed;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151f; --card:#18202e; --ink:#e8edf6; --muted:#9aa8bf; --line:#2a3548;
+    --blue:#8fb4ff; --blue-soft:#1f2b40; --green:#4cd08a; --green-soft:#16372a;
+    --red:#ff7a6b; --red-soft:#40201d; --amber:#f0b24a; --amber-soft:#3b2f14; --accent:#6a9bff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10151f; --card:#18202e; --ink:#e8edf6; --muted:#9aa8bf; --line:#2a3548;
+  --blue:#8fb4ff; --blue-soft:#1f2b40; --green:#4cd08a; --green-soft:#16372a;
+  --red:#ff7a6b; --red-soft:#40201d; --amber:#f0b24a; --amber-soft:#3b2f14; --accent:#6a9bff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0;color:var(--blue)}
+.pills{display:flex;gap:8px;align-items:center}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem;white-space:nowrap}
+#streakPill.hot{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+#streakPill.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-4deg)}100%{transform:scale(1)}}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mode{font:inherit;font-weight:600;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.mode:hover{background:var(--blue-soft)}
+.mode.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .5s ease}
+.round{color:var(--muted);font-size:.85rem;margin:0 2px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.intro{color:var(--muted);margin:0 0 10px;font-size:.95rem}
+.badge{display:none;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.badge.on{display:inline-block;animation:slide .35s ease}
+.vhint{display:none;color:var(--amber);font-weight:600;margin:0 0 10px}
+.vhint.show{display:block;animation:slide .35s ease}
+.vhint .de{display:block;color:var(--muted);font-weight:500;font-style:italic;margin-top:2px}
+.rule{display:none;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
+.rule.show{display:block;animation:slide .35s ease}
+.rule b{color:var(--amber)}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.passage{background:var(--blue-soft);border-radius:12px;padding:12px 14px;margin:0 0 14px;line-height:1.6}
+.passage p{margin:0 0 8px}.passage p:last-child{margin:0}
+.task{font-size:1.15rem;line-height:2.3}
+.task .line{margin:0 0 6px}
+input.gap{font:inherit;font-weight:600;min-width:6ch;padding:3px 8px;margin:0 2px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:8px;outline:none;vertical-align:baseline}
+input.gap:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.gap.ok{border-color:var(--green)!important;background:var(--green-soft)!important;animation:okp .45s ease}
+.gap.bad{border-color:var(--red)!important;background:var(--red-soft)!important;animation:shake .4s}
+.gap.hint{border-color:var(--amber)!important;background:var(--amber-soft)!important}
+.choice{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle;margin:0 2px;padding:3px;border:2px solid transparent;border-radius:10px;line-height:1.3}
+.choice button{font:inherit;font-size:.95rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.choice button:hover{border-color:var(--accent)}
+.choice button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice.hint button.sel{background:var(--amber);border-color:var(--amber)}
+.choice.ok button.sel{background:var(--green);border-color:var(--green)}
+.choice.bad button.sel{background:var(--red);border-color:var(--red)}
+.choice[aria-disabled="true"] button{cursor:default}
+@keyframes okp{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cmpi{display:inline-block;vertical-align:middle;border:2px solid var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 10px;margin:0 2px;line-height:1.35;font-weight:600;min-width:9ch;animation:slide .35s ease}
+.cmpi .lbl{font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.cmpi .r{display:block;text-align:left;color:var(--green)}
+.cmpi .m{display:block;text-align:right;color:var(--red)}
+.cmpi b{font-weight:900}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.keys button{min-width:42px;height:42px;font:inherit;font-size:1.1rem;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--blue-soft);color:var(--blue);cursor:pointer;padding:0 8px;touch-action:manipulation}
+.keys button:hover{background:var(--card);border-color:var(--accent)}
+.keys button:active{transform:scale(.92)}
+.msg{min-height:26px;margin:12px 2px 0;font-weight:600}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}.msg.info{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.b{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;cursor:pointer;transition:transform .1s,background .15s}
+button.b:hover{background:var(--blue-soft)}
+button.b:active{transform:scale(.97)}
+button.b.main{background:var(--accent);border-color:var(--accent);color:#fff}
+button.b.main:hover{filter:brightness(1.08);background:var(--accent)}
+button.b.tip{border-color:var(--amber);color:var(--amber)}
+button.b:disabled{opacity:.5;cursor:default}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.85rem;margin-top:14px}
+.foot label{cursor:pointer}
+.foot button{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#banner{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.5);opacity:0;z-index:60;pointer-events:none;
+  background:var(--card);border:2px solid var(--amber);border-radius:18px;padding:16px 26px;font-size:1.6rem;font-weight:800;color:var(--amber);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#banner.go{animation:banner 2.1s ease forwards}
+@keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+@media (max-width:520px){.task{font-size:1.05rem}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="banner"></div>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <div class="pills">
+      <span class="pill" id="streakPill">🔥 <span id="streak">0</span> in Folge</span>
+      <span class="pill" id="score">0 / 0</span>
+    </div>
+  </header>
+  <div class="modes" id="modes"></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <p class="round" id="round"></p>
+
+  <section class="card" aria-live="polite">
+    <p class="intro" id="intro"></p>
+    <span class="badge" id="badge"></span>
+    <p class="vhint" id="hint"></p>
+    <div class="rule" id="rule"></div>
+    <div class="passage" id="passage" hidden></div>
+    <div class="task" id="task"></div>
+    <div class="keys" id="keys" aria-label="Sonderzeichen"></div>
+    <div class="msg info" id="msg"></div>
+    <div class="btns">
+      <button class="b main" id="bCheck">Prüfen</button>
+      <button class="b tip" id="bTip">Tipp</button>
+      <button class="b tip" id="bRule">Regel zeigen</button>
+      <button class="b" id="bSolve">Lösung zeigen</button>
+    </div>
+    <div class="btns">
+      <button class="b" id="bNext">Nächste Aufgabe (Leertaste)</button>
+      <button class="b" id="bRandom">Zufällige Aufgabe</button>
+      <button class="b" id="bReset">Neue Runde</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <label><input type="checkbox" id="accent"> Akzente beim Prüfen ignorieren</label>
+    <span>Rekord: <b id="best">0</b> in Folge · <button id="bClear">Fortschritt löschen</button></span>
+  </div>
+</div>
+
+<script>
+// Daten für «Tagesablauf üben» (reflexive Verben, Uhrzeit, Häufigkeit)
+window.TRAINER = {
+ "id": "rutina",
+ "title": "Tagesablauf üben",
+ "intro": "Ergänze die Lücken mit der passenden spanischen Form, Uhrzeit oder Angabe zur Reihenfolge.",
+ "keys": "áéíóúñü¿¡",
+ "modes": [
+  {
+   "id": "mix",
+   "label": "Mix (20 zufällige)",
+   "pick": 20
+  },
+  {
+   "id": "refl",
+   "label": "Reflexive Verben",
+   "pick": 0,
+   "groups": [
+    "reflexivo"
+   ]
+  },
+  {
+   "id": "hora",
+   "label": "Uhrzeit",
+   "pick": 0,
+   "groups": [
+    "hora"
+   ]
+  },
+  {
+   "id": "frec",
+   "label": "Häufigkeit und Reihenfolge",
+   "pick": 0,
+   "groups": [
+    "frecuencia"
+   ]
+  },
+  {
+   "id": "all",
+   "label": "Alle",
+   "pick": 0
+  }
+ ],
+ "rules": {
+  "refl": "<b>Reflexivpronomen:</b> Das Reflexivpronomen steht vor dem konjugierten Verb: me, te, se, nos, os, se. Beispiel: Yo me ducho.",
+  "refl_stamm": "<b>Stammwechsel:</b> Bei manchen reflexiven Verben wechselt der Stammvokal; irse hat besondere Formen. Beispiele: me acuesto, me despierto, me visto, me voy.",
+  "hora_es": "<b>Uhrzeit:</b> Für ein Uhr sagt man es la una, für alle anderen Uhrzeiten son las … Beispiel: Son las cuatro.",
+  "hora_min": "<b>Minuten:</b> Viertel nach heisst y cuarto, halb y media und Viertel vor menos cuarto; Minuten sagt man mit y oder menos, volle Stunden mit en punto. Beispiel: Son las dos y media.",
+  "a_las": "<b>Uhrzeit mit a:</b> Auf ¿A qué hora...? antwortet man mit a la una oder a las ocho; ergänze bei Bedarf de la mañana, de la tarde oder de la noche. Beispiel: Salgo a las ocho de la mañana.",
+  "frec": "<b>Häufigkeit und Reihenfolge:</b> Häufig sind siempre, casi siempre, a menudo, a veces, nunca, todos los días und una vez a la semana; Abläufe ordnen primero, después, luego und al final. Beispiel: Primero desayuno y después me ducho."
+ },
+ "items": [
+  {
+   "q": "(levantarse) Yo ___ a las siete.",
+   "a": [
+    [
+     "me levanto"
+    ]
+   ],
+   "de": "Ich stehe um sieben Uhr auf.",
+   "group": "reflexivo",
+   "tag": "regelmässig",
+   "hint": "Setze das passende Reflexivpronomen vor die yo-Form.",
+   "rule": "refl"
+  },
+  {
+   "q": "(levantarse) ¿A qué hora ___ tú entre semana?",
+   "a": [
+    [
+     "te levantas"
+    ]
+   ],
+   "de": "Um wie viel Uhr stehst du unter der Woche auf?",
+   "group": "reflexivo",
+   "tag": "Frage",
+   "hint": "Das Subjekt ist tú; das Pronomen steht vor dem Verb.",
+   "rule": "refl"
+  },
+  {
+   "q": "(levantarse) Vosotros ___ temprano los sábados.",
+   "a": [
+    [
+     "os levantáis"
+    ]
+   ],
+   "de": "Ihr steht samstags früh auf.",
+   "group": "reflexivo",
+   "tag": "vosotros",
+   "hint": "Bei vosotros steht das passende Reflexivpronomen vor der Verbform.",
+   "rule": "refl"
+  },
+  {
+   "q": "(levantarse) Nosotros ___ a las ocho.",
+   "a": [
+    [
+     "nos levantamos"
+    ]
+   ],
+   "de": "Wir stehen um acht Uhr auf.",
+   "group": "reflexivo",
+   "tag": "nosotros",
+   "hint": "Die Verbform gehört zu nosotros.",
+   "rule": "refl"
+  },
+  {
+   "q": "(ducharse) Mi hermana ___ después de correr.",
+   "a": [
+    [
+     "se ducha"
+    ]
+   ],
+   "de": "Meine Schwester duscht nach dem Laufen.",
+   "group": "reflexivo",
+   "tag": "regelmässig",
+   "hint": "Das Subjekt ist eine einzelne Person in der dritten Person.",
+   "rule": "refl"
+  },
+  {
+   "q": "(ducharse) Ustedes ___ por la mañana.",
+   "a": [
+    [
+     "se duchan"
+    ]
+   ],
+   "de": "Sie duschen am Morgen.",
+   "group": "reflexivo",
+   "tag": "ustedes",
+   "hint": "Ustedes verwendet die Verbform der dritten Person Mehrzahl.",
+   "rule": "refl"
+  },
+  {
+   "q": "(lavarse los dientes) Yo ___ después del desayuno.",
+   "a": [
+    [
+     "me lavo los dientes"
+    ]
+   ],
+   "de": "Ich putze mir nach dem Frühstück die Zähne.",
+   "group": "reflexivo",
+   "tag": "Körperpflege",
+   "hint": "Das Reflexivpronomen passt zu yo; die Zähne stehen mit Artikel.",
+   "rule": "refl"
+  },
+  {
+   "q": "(lavarse los dientes) Vosotros ___ antes de acostaros.",
+   "a": [
+    [
+     "os laváis los dientes"
+    ]
+   ],
+   "de": "Ihr putzt euch vor dem Schlafengehen die Zähne.",
+   "group": "reflexivo",
+   "tag": "vosotros",
+   "hint": "Achte auf das Reflexivpronomen und die vosotros-Endung.",
+   "rule": "refl"
+  },
+  {
+   "q": "(peinarse) Ana ___ antes de salir.",
+   "a": [
+    [
+     "se peina"
+    ]
+   ],
+   "de": "Ana kämmt sich, bevor sie ausgeht.",
+   "group": "reflexivo",
+   "tag": "regelmässig",
+   "hint": "Ana ist eine einzelne Person; das Pronomen steht vor dem Verb.",
+   "rule": "refl"
+  },
+  {
+   "q": "(peinarse) Nosotros ___ delante del espejo.",
+   "a": [
+    [
+     "nos peinamos"
+    ]
+   ],
+   "de": "Wir kämmen uns vor dem Spiegel.",
+   "group": "reflexivo",
+   "tag": "nosotros",
+   "hint": "Verwende das Reflexivpronomen für nosotros.",
+   "rule": "refl"
+  },
+  {
+   "q": "(afeitarse) Mi padre ___ todos los días.",
+   "a": [
+    [
+     "se afeita"
+    ]
+   ],
+   "de": "Mein Vater rasiert sich jeden Tag.",
+   "group": "reflexivo",
+   "tag": "regelmässig",
+   "hint": "Das Subjekt ist eine einzelne Person in der dritten Person.",
+   "rule": "refl"
+  },
+  {
+   "q": "(afeitarse) ¿Por qué no ___ tú hoy?",
+   "a": [
+    [
+     "te afeitas"
+    ]
+   ],
+   "de": "Warum rasierst du dich heute nicht?",
+   "group": "reflexivo",
+   "tag": "Verneinung",
+   "hint": "Die Frage richtet sich an tú; das nicht steht bereits im Satz.",
+   "rule": "refl"
+  },
+  {
+   "q": "(maquillarse) Laura ___ para la fiesta.",
+   "a": [
+    [
+     "se maquilla"
+    ]
+   ],
+   "de": "Laura schminkt sich für das Fest.",
+   "group": "reflexivo",
+   "tag": "regelmässig",
+   "hint": "Das Subjekt ist Laura; das Pronomen steht direkt vor dem Verb.",
+   "rule": "refl"
+  },
+  {
+   "q": "(maquillarse) Vosotros no ___ para ir al colegio.",
+   "a": [
+    [
+     "os maquilláis"
+    ]
+   ],
+   "de": "Ihr schminkt euch nicht, um zur Schule zu gehen.",
+   "group": "reflexivo",
+   "tag": "vosotros",
+   "hint": "Verwende die vosotros-Form; no steht vor dem Reflexivpronomen.",
+   "rule": "refl"
+  },
+  {
+   "q": "(llamarse) ¿Cómo ___ usted?",
+   "a": [
+    [
+     "se llama"
+    ]
+   ],
+   "de": "Wie heissen Sie?",
+   "group": "reflexivo",
+   "tag": "Höflichkeitsform",
+   "hint": "Usted verwendet die Verbform der dritten Person Singular.",
+   "rule": "refl"
+  },
+  {
+   "q": "(llamarse) Mis hermanos ___ Pablo y Luis.",
+   "a": [
+    [
+     "se llaman"
+    ]
+   ],
+   "de": "Meine Brüder heissen Pablo und Luis.",
+   "group": "reflexivo",
+   "tag": "Mehrzahl",
+   "hint": "Das Subjekt ist Mehrzahl; das Reflexivpronomen steht vor dem Verb.",
+   "rule": "refl"
+  },
+  {
+   "q": "(quedarse) Yo ___ en casa cuando llueve.",
+   "a": [
+    [
+     "me quedo"
+    ]
+   ],
+   "de": "Ich bleibe zu Hause, wenn es regnet.",
+   "group": "reflexivo",
+   "tag": "regelmässig",
+   "hint": "Die Verbform gehört zu yo.",
+   "rule": "refl"
+  },
+  {
+   "q": "(quedarse) Ellos ___ en la biblioteca.",
+   "a": [
+    [
+     "se quedan"
+    ]
+   ],
+   "de": "Sie bleiben in der Bibliothek.",
+   "group": "reflexivo",
+   "tag": "Mehrzahl",
+   "hint": "Das Subjekt ellos verlangt die Verbform der dritten Person Mehrzahl.",
+   "rule": "refl"
+  },
+  {
+   "q": "(acostarse) ¿A qué hora ___ tú normalmente?",
+   "a": [
+    [
+     "te acuestas"
+    ]
+   ],
+   "de": "Um wie viel Uhr gehst du normalerweise ins Bett?",
+   "group": "reflexivo",
+   "tag": "o → ue",
+   "hint": "In der betonten Silbe wechselt der Stammvokal.",
+   "rule": "refl_stamm"
+  },
+  {
+   "q": "(acostarse) Vosotros ___ tarde los viernes.",
+   "a": [
+    [
+     "os acostáis"
+    ]
+   ],
+   "de": "Ihr geht freitags spät ins Bett.",
+   "group": "reflexivo",
+   "tag": "vosotros",
+   "hint": "Die vosotros-Form behält den Stammvokal o.",
+   "rule": "refl_stamm"
+  },
+  {
+   "q": "(despertarse) Yo ___ con el despertador.",
+   "a": [
+    [
+     "me despierto"
+    ]
+   ],
+   "de": "Ich wache mit dem Wecker auf.",
+   "group": "reflexivo",
+   "tag": "e → ie",
+   "hint": "Achte auf den Stammwechsel in der betonten Silbe.",
+   "rule": "refl_stamm"
+  },
+  {
+   "q": "(despertarse) Los niños ___ a las siete.",
+   "a": [
+    [
+     "se despiertan"
+    ]
+   ],
+   "de": "Die Kinder wachen um sieben Uhr auf.",
+   "group": "reflexivo",
+   "tag": "e → ie",
+   "hint": "Das Subjekt ist Mehrzahl; der Stammvokal wechselt.",
+   "rule": "refl_stamm"
+  },
+  {
+   "q": "(vestirse) Yo ___ rápidamente.",
+   "a": [
+    [
+     "me visto"
+    ]
+   ],
+   "de": "Ich ziehe mich schnell an.",
+   "group": "reflexivo",
+   "tag": "e → i",
+   "hint": "Bei diesem Verb verändert sich in der yo-Form der Stammvokal.",
+   "rule": "refl_stamm"
+  },
+  {
+   "q": "(irse) ¿A qué hora ___ vosotros?",
+   "a": [
+    [
+     "os vais"
+    ]
+   ],
+   "de": "Um wie viel Uhr geht ihr weg?",
+   "group": "reflexivo",
+   "tag": "besondere Form",
+   "hint": "Das Verb hat im Präsens einen besonderen Stamm.",
+   "rule": "refl_stamm"
+  },
+  {
+   "q": "(1:00) ___ la una.",
+   "a": [
+    [
+     "es"
+    ]
+   ],
+   "de": "Es ist ein Uhr.",
+   "group": "hora",
+   "tag": "Singular",
+   "hint": "Bei ein Uhr steht die Zeitangabe im Singular.",
+   "rule": "hora_es"
+  },
+  {
+   "q": "(2:00) Son las ___.",
+   "a": [
+    [
+     "dos"
+    ]
+   ],
+   "de": "Es ist zwei Uhr.",
+   "group": "hora",
+   "tag": "volle Stunde",
+   "hint": "Setze die spanische Zahl für zwei ein.",
+   "rule": "hora_es"
+  },
+  {
+   "q": "(3:30) Son las ___.",
+   "a": [
+    [
+     "tres y media",
+     "tres y treinta"
+    ]
+   ],
+   "de": "Es ist halb vier.",
+   "group": "hora",
+   "tag": "halb",
+   "hint": "Für eine halbe Stunde verwendet man y und das Wort für halb.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(8:45) Son las ___.",
+   "a": [
+    [
+     "nueve menos cuarto",
+     "ocho y cuarenta y cinco"
+    ]
+   ],
+   "de": "Es ist Viertel vor neun.",
+   "group": "hora",
+   "tag": "Viertel vor",
+   "hint": "Bei einer Viertelstunde vor der nächsten Stunde zählt man zurück.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(10:20) Desayuno a las ___.",
+   "a": [
+    [
+     "diez y veinte"
+    ]
+   ],
+   "de": "Ich frühstücke um zehn Uhr zwanzig.",
+   "group": "hora",
+   "tag": "Minuten",
+   "hint": "Nenne zuerst die Stunde und danach die Minuten.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(7:15) Son las ___.",
+   "a": [
+    [
+     "siete y cuarto",
+     "siete y quince"
+    ]
+   ],
+   "de": "Es ist Viertel nach sieben.",
+   "group": "hora",
+   "tag": "Viertel nach",
+   "hint": "Für fünfzehn Minuten nach der vollen Stunde gibt es einen festen Ausdruck.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(6:45) Son las ___.",
+   "a": [
+    [
+     "siete menos cuarto",
+     "seis y cuarenta y cinco"
+    ]
+   ],
+   "de": "Es ist Viertel vor sieben.",
+   "group": "hora",
+   "tag": "Viertel vor",
+   "hint": "Nenne die nächste Stunde und ziehe eine Viertelstunde ab.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(4:05) Son las ___.",
+   "a": [
+    [
+     "cuatro y cinco"
+    ]
+   ],
+   "de": "Es ist vier Uhr fünf.",
+   "group": "hora",
+   "tag": "Minuten",
+   "hint": "Nach der Stunde folgt die Angabe für fünf Minuten.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(12:50) Es la ___.",
+   "a": [
+    [
+     "una menos diez"
+    ]
+   ],
+   "de": "Es ist zehn vor eins.",
+   "group": "hora",
+   "tag": "zehn vor",
+   "hint": "Nenne die nächste Stunde und zähle zehn Minuten zurück.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(15:00) Son las ___.",
+   "a": [
+    [
+     "tres de la tarde",
+     "tres"
+    ]
+   ],
+   "de": "Es ist drei Uhr nachmittags.",
+   "group": "hora",
+   "tag": "Nachmittag",
+   "hint": "Verwende die übliche Zwölf-Stunden-Angabe für den Nachmittag.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(9:00) Son las nueve ___.",
+   "a": [
+    [
+     "de la mañana",
+     "en punto"
+    ]
+   ],
+   "de": "Es ist neun Uhr morgens.",
+   "group": "hora",
+   "tag": "Morgen",
+   "hint": "Ergänze die spanische Tageszeit für den Morgen.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(20:30) Son las ___.",
+   "a": [
+    [
+     "ocho y media de la noche",
+     "ocho y media"
+    ]
+   ],
+   "de": "Es ist halb neun abends.",
+   "group": "hora",
+   "tag": "Abend",
+   "hint": "Nenne die Uhrzeit in der Zwölf-Stunden-Sprechweise und ergänze die Tageszeit.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(8:00) ¿A qué hora empieza la clase? Empieza ___ ocho.",
+   "a": [
+    [
+     "a las"
+    ]
+   ],
+   "de": "Um wie viel Uhr beginnt der Unterricht? Er beginnt um acht Uhr.",
+   "group": "hora",
+   "tag": "Uhrzeitfrage",
+   "hint": "Vor einer Uhrzeit mit einer Mehrzahlstunde steht eine kurze Präposition mit Artikel.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(1:00) ¿A qué hora comes? Como ___ una.",
+   "a": [
+    [
+     "a la"
+    ]
+   ],
+   "de": "Um wie viel Uhr isst du? Ich esse um ein Uhr.",
+   "group": "hora",
+   "tag": "Uhrzeitfrage",
+   "hint": "Bei ein Uhr steht der Artikel im Singular.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(18:10) Vuelvo a casa a las ___.",
+   "a": [
+    [
+     "seis y diez de la tarde",
+     "seis y diez"
+    ]
+   ],
+   "de": "Ich komme um zehn nach sechs am Abend nach Hause.",
+   "group": "hora",
+   "tag": "Abend",
+   "hint": "Wandle die Zeit in die Zwölf-Stunden-Sprechweise um und ergänze die Tageszeit.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(00:00) Son las ___.",
+   "a": [
+    [
+     "doce de la noche",
+     "doce"
+    ]
+   ],
+   "de": "Es ist Mitternacht.",
+   "group": "hora",
+   "tag": "Nacht",
+   "hint": "Verwende die Stunde zwölf und die passende Tageszeit.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(12:00) Son las ___.",
+   "a": [
+    [
+     "doce del mediodía",
+     "doce"
+    ]
+   ],
+   "de": "Es ist zwölf Uhr mittags.",
+   "group": "hora",
+   "tag": "Mittag",
+   "hint": "Für die Mittagszeit verwendet man einen eigenen Ausdruck.",
+   "rule": "a_las"
+  },
+  {
+   "q": "(11:55) Son las ___.",
+   "a": [
+    [
+     "doce menos cinco"
+    ]
+   ],
+   "de": "Es ist fünf vor zwölf.",
+   "group": "hora",
+   "tag": "fünf vor",
+   "hint": "Nenne die nächste Stunde und zähle fünf Minuten zurück.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(5:00) Son las ___.",
+   "a": [
+    [
+     "cinco en punto",
+     "cinco"
+    ]
+   ],
+   "de": "Es ist genau fünf Uhr.",
+   "group": "hora",
+   "tag": "volle Stunde",
+   "hint": "Für eine volle Stunde ohne Minuten gibt es einen festen Zusatz.",
+   "rule": "hora_min"
+  },
+  {
+   "q": "(immer) ___ desayuno en casa.",
+   "a": [
+    [
+     "siempre"
+    ]
+   ],
+   "de": "Ich frühstücke immer zu Hause.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Setze die spanische Angabe für eine Gewohnheit ohne Ausnahme ein.",
+   "rule": "frec"
+  },
+  {
+   "q": "(fast immer) ___ voy al colegio en autobús.",
+   "a": [
+    [
+     "casi siempre"
+    ]
+   ],
+   "de": "Ich fahre fast immer mit dem Bus zur Schule.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Diese Angabe bedeutet, dass etwas nur selten ausbleibt.",
+   "rule": "frec"
+  },
+  {
+   "q": "(oft) ___ hacemos los deberes por la tarde.",
+   "a": [
+    [
+     "a menudo"
+    ]
+   ],
+   "de": "Wir machen oft am Nachmittag die Hausaufgaben.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Verwende eine spanische Wendung für etwas, das häufig geschieht.",
+   "rule": "frec"
+  },
+  {
+   "q": "(manchmal) ___ ceno con mis abuelos.",
+   "a": [
+    [
+     "a veces"
+    ]
+   ],
+   "de": "Manchmal esse ich mit meinen Grosseltern zu Abend.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Die gesuchte Angabe beschreibt, dass etwas gelegentlich geschieht.",
+   "rule": "frec"
+  },
+  {
+   "q": "(nie) ___ desayuno en el tren.",
+   "a": [
+    [
+     "nunca"
+    ]
+   ],
+   "de": "Ich frühstücke nie im Zug.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Setze das Wort ein, mit dem man eine Handlung vollständig verneint.",
+   "rule": "frec"
+  },
+  {
+   "q": "(jeden Tag) ___ me levanto a las siete.",
+   "a": [
+    [
+     "todos los días"
+    ]
+   ],
+   "de": "Jeden Tag stehe ich um sieben Uhr auf.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Diese Wendung nennt eine Gewohnheit, die an jedem einzelnen Tag gilt.",
+   "rule": "frec"
+  },
+  {
+   "q": "(einmal pro Woche) ___ voy a la piscina.",
+   "a": [
+    [
+     "una vez a la semana"
+    ]
+   ],
+   "de": "Einmal pro Woche gehe ich ins Schwimmbad.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Nenne die Häufigkeit mit vez und dem Zeitraum einer Woche.",
+   "rule": "frec"
+  },
+  {
+   "q": "(zweimal am Tag) ___ me lavo los dientes.",
+   "a": [
+    [
+     "dos veces al día"
+    ]
+   ],
+   "de": "Zweimal am Tag putze ich mir die Zähne.",
+   "group": "frecuencia",
+   "tag": "Häufigkeit",
+   "hint": "Nenne die Anzahl mit veces und den Zeitraum eines Tages.",
+   "rule": "frec"
+  },
+  {
+   "q": "(zuerst) ___ me ducho y después me visto.",
+   "a": [
+    [
+     "primero"
+    ]
+   ],
+   "de": "Zuerst dusche ich und danach ziehe ich mich an.",
+   "group": "frecuencia",
+   "tag": "Reihenfolge",
+   "hint": "Setze das Wort ein, das den ersten Schritt einer Abfolge markiert.",
+   "rule": "frec"
+  },
+  {
+   "q": "(danach) Desayuno y ___ voy al colegio.",
+   "a": [
+    [
+     "después",
+     "luego"
+    ]
+   ],
+   "de": "Ich frühstücke und danach gehe ich zur Schule.",
+   "group": "frecuencia",
+   "tag": "Reihenfolge",
+   "hint": "Die gesuchte Angabe verbindet zwei aufeinanderfolgende Schritte.",
+   "rule": "frec"
+  },
+  {
+   "q": "(anschliessend) Me pongo los zapatos y ___ salgo de casa.",
+   "a": [
+    [
+     "luego",
+     "después"
+    ]
+   ],
+   "de": "Ich ziehe die Schuhe an und anschliessend gehe ich aus dem Haus.",
+   "group": "frecuencia",
+   "tag": "Reihenfolge",
+   "hint": "Verwende ein kurzes Wort für den nächsten Schritt in einer Abfolge.",
+   "rule": "frec"
+  },
+  {
+   "q": "(zum Schluss) ___ preparo la mochila para mañana.",
+   "a": [
+    [
+     "al final",
+     "por último"
+    ]
+   ],
+   "de": "Zum Schluss bereite ich den Rucksack für morgen vor.",
+   "group": "frecuencia",
+   "tag": "Reihenfolge",
+   "hint": "Diese Wendung kennzeichnet den letzten Schritt.",
+   "rule": "frec"
+  }
+ ]
+};
+
+</script>
+<script>
+"use strict";
+(function(){
+const T = window.TRAINER;
+const $ = id => document.getElementById(id);
+const STORE = "luecken_" + T.id + "_v1";
+
+/* ---------- Zustand ---------- */
+let mode = T.modes[0].id, order = [], done = {}, pos = 0;
+let streak = 0, best = 0, helped = false, solved = false, checked = false, tipLevel = 0;
+let gaps = [];          // {kind:"input"|"choice", el, ans:[...], opts, val(), set(v), wrap}
+let lastField = null;
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function randInt(n){ return Math.floor(Math.random()*n); }
+const modeOf = id => T.modes.find(m=>m.id===id) || T.modes[0];
+const item = () => T.items[order[pos]];
+
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORE)||"{}");
+    best = s.best||0; $("accent").checked = !!s.accent;
+    if(Array.isArray(s.order) && s.order.length && s.order.every(i=>T.items[i]) && T.modes.some(m=>m.id===s.mode)){
+      mode = s.mode; order = s.order; done = s.done||{}; pos = Math.min(s.pos||0, order.length-1); return true;
+    }
+  }catch(e){}
+  return false;
+}
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({mode,order,done,pos,best,accent:$("accent").checked})); }catch(e){} }
+
+function newRound(m){
+  mode = m; done = {}; streak = 0;
+  const md = modeOf(m);
+  let idx = T.items.map((_,i)=>i);
+  if(md.groups && md.groups.length) idx = idx.filter(i=>md.groups.includes(T.items[i].group));
+  idx = shuffle(idx);
+  if(md.pick>0) idx = idx.slice(0, md.pick);
+  order = idx; pos = 0; save(); gotoPos(0);
+}
+
+/* ---------- Vergleich und Normalisierung ---------- */
+const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+function norm(s){
+  s = String(s).toLowerCase().replace(/\s+/g," ").trim().replace(/^[\s.,;:!?¡¿"'«»()]+|[\s.,;:!?¡¿"'«»()]+$/g,"");
+  return $("accent").checked ? strip(s) : s;
+}
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function diffParts(mine, ans){
+  const A=mine.toLowerCase(), B=ans.toLowerCase();
+  let p=0; while(p<A.length && p<B.length && A[p]===B[p]) p++;
+  let s=0; while(s<A.length-p && s<B.length-p && A[A.length-1-s]===B[B.length-1-s]) s++;
+  const f=t=>{ const mid=t.slice(p,t.length-s); return esc(t.slice(0,p))+"<b>"+(mid?esc(mid):"_")+"</b>"+esc(t.slice(t.length-s)); };
+  return [f(mine), f(ans)];
+}
+const isRight = g => { const v=norm(g.val()); return v!=="" && g.ans.some(a=>norm(a)===v); };
+
+/* ---------- Aufbau einer Aufgabe ---------- */
+function setMsg(t,cls){ const m=$("msg"); m.textContent=t; m.className="msg "+(cls||"info"); }
+
+function buildTask(it){
+  const task=$("task"); task.innerHTML=""; gaps=[];
+  let gi=0;
+  it.q.split("\n").forEach(line=>{
+    const div=document.createElement("div"); div.className="line";
+    const parts=line.split("___");
+    parts.forEach((txt,k)=>{
+      if(txt) div.appendChild(document.createTextNode(txt));
+      if(k<parts.length-1){ div.appendChild(makeGap(it, gi)); gi++; }
+    });
+    task.appendChild(div);
+  });
+}
+function makeGap(it, gi){
+  const ans = it.a[gi];
+  const opts = it.opts && it.opts[gi];
+  if(opts){
+    const box=document.createElement("span"); box.className="choice gap"; box.setAttribute("role","group");
+    let value="";
+    const g={kind:"choice", el:box, ans, opts, val:()=>value, set:v=>{ value=v; [...box.children].forEach(b=>b.classList.toggle("sel", b.textContent===v)); }};
+    opts.forEach(o=>{
+      const b=document.createElement("button"); b.type="button"; b.textContent=o;
+      b.addEventListener("click",()=>{ if(box.getAttribute("aria-disabled")==="true") return; g.set(o); box.classList.remove("ok","bad"); });
+      box.appendChild(b);
+    });
+    gaps.push(g); return box;
+  }
+  const e=document.createElement("input");
+  e.type="text"; e.className="gap"; e.autocomplete="off"; e.spellcheck=false; e.autocapitalize="off"; e.setAttribute("autocorrect","off");
+  const longest=Math.max(...ans.map(a=>a.length));
+  e.style.width=Math.max(6, longest+2)+"ch";
+  const g={kind:"input", el:e, ans, val:()=>e.value, set:v=>{ e.value=v; }};
+  e.addEventListener("input",()=>e.classList.remove("ok","bad"));
+  e.addEventListener("focus",()=>{ lastField=e; });
+  e.addEventListener("keydown",ev=>{
+    if(ev.key!=="Enter") return;
+    ev.preventDefault();
+    const inputs=gaps.filter(x=>x.kind==="input" && !x.el.disabled && !x.el.readOnly).map(x=>x.el);
+    const at=inputs.indexOf(e);
+    if(at>=0 && at<inputs.length-1) inputs[at+1].focus(); else check();
+  });
+  gaps.push(g); return e;
+}
+
+function gotoPos(p){
+  pos=p; helped=false; solved=false; checked=false; tipLevel=0;
+  const it=item();
+  const bd=$("badge"); bd.classList.remove("on"); bd.textContent=it.tag;
+  const hn=$("hint"); hn.classList.remove("show");
+  hn.innerHTML="Hinweis: "+esc(it.hint)+(it.de?'<span class="de">'+esc(it.de)+'</span>':"");
+  const r=$("rule"); r.classList.remove("show"); r.innerHTML=T.rules[it.rule]||"";
+  const ps=$("passage");
+  if(it.text){ ps.hidden=false; ps.innerHTML=it.text.split(/\n+/).map(t=>"<p>"+esc(t)+"</p>").join(""); }
+  else { ps.hidden=true; ps.innerHTML=""; }
+  buildTask(it);
+  setMsg(gaps.some(g=>g.kind==="input") ? "Mit Enter springst du zur nächsten Lücke, im letzten Feld wird geprüft." : "Wähle bei jeder Frage eine Antwort und klick auf Prüfen.","info");
+  $("bCheck").disabled=false; $("bTip").disabled=false; $("bSolve").disabled=false;
+  updateStats(); save();
+  const first=gaps.find(g=>g.kind==="input"); if(first) first.el.focus({preventScroll:true});
+}
+
+function updateStats(){
+  const n=Object.keys(done).length, tot=order.length;
+  $("score").textContent=n+" / "+tot;
+  $("barFill").style.width=(tot?n/tot*100:0)+"%";
+  $("streak").textContent=streak; $("best").textContent=best;
+  $("streakPill").classList.toggle("hot", streak>=3);
+  $("round").textContent="Aufgabe "+(pos+1)+" von "+tot+" · "+modeOf(mode).label;
+  document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on", b.dataset.mode===mode));
+}
+
+/* ---------- Prüfen ---------- */
+function mark(g, ok){
+  g.el.classList.remove("ok","bad"); void g.el.offsetWidth; g.el.classList.add(ok?"ok":"bad");
+}
+function lockAll(){
+  gaps.forEach(g=>{ if(g.kind==="input") g.el.disabled=true; else g.el.setAttribute("aria-disabled","true"); });
+  $("bCheck").disabled=true; $("bTip").disabled=true;
+  if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
+}
+function check(){
+  if(solved) return;
+  let allOk=true;
+  gaps.forEach(g=>{
+    if(g.el.classList.contains("hint")) return;
+    const ok=isRight(g); mark(g, ok); if(!ok) allOk=false;
+  });
+  if(allOk){ win(); return; }
+  if(streak>0){ streak=0; flashStreak(); }
+  checked=true; updateStats();
+  setMsg("Rote Lücken sind falsch, die Serie startet neu. Leertaste = nächste Aufgabe. Zum Verbessern in die rote Lücke klicken oder Enter drücken.","bad");
+  if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
+}
+function win(){
+  solved=true;
+  const key=String(order[pos]);
+  if(!helped){ streak++; done[key]="ok"; if(streak>best) best=streak; }
+  else if(!done[key]) done[key]="helped";
+  gaps.forEach(g=>{ if(!g.el.classList.contains("hint")) g.el.classList.add("ok"); });
+  lockAll();
+  const left=order.filter(i=>!done[String(i)]).length;
+  setMsg((helped?"Geschafft, aber mit Hilfe. Zählt für die Serie nicht.":"Richtig! "+streak+" in Folge.")+(left?" Leertaste = nächste Aufgabe.":""),"ok");
+  updateStats(); save(); flashStreak();
+  if(!helped) celebrate(streak);
+  if(!left) setTimeout(()=>{ banner("Runde geschafft!"); confetti(260); setMsg("Runde geschafft! Starte oben eine neue Runde oder wähle einen anderen Modus.","ok"); },900);
+}
+function celebrate(s){
+  if(s===3){ banner("3 in Folge! 🔥"); confetti(60); }
+  else if(s===5){ banner("5 in Folge! 🎉"); confetti(160); }
+  else if(s===10){ banner("10 in Folge! 🏆"); confetti(260); }
+  else if(s>10 && s%5===0){ banner(s+" in Folge! 🚀"); confetti(220); }
+  else confetti(18,true);
+}
+function flashStreak(){ const p=$("streakPill"); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); }
+
+/* ---------- Tipps ---------- */
+// Lücke mit der Musterlösung füllen; stand etwas Falsches drin, wird es zum Vergleichen gezeigt
+function reveal(g){
+  const mine=String(g.val()).trim(), ans=g.ans[0];
+  g.set(ans); g.el.classList.remove("ok","bad"); g.el.classList.add("hint");
+  if(g.kind==="input") g.el.readOnly=true; else g.el.setAttribute("aria-disabled","true");
+  if(g.kind!=="input" || !mine || norm(mine)===norm(ans)) return;
+  const [m,r]=diffParts(mine, ans);
+  const box=document.createElement("span"); box.className="cmpi";
+  box.innerHTML='<span class="r"><span class="lbl">richtig</span>'+r+'</span><span class="m"><span class="lbl">deine Eingabe</span>'+m+'</span>';
+  g.el.style.display="none"; g.el.after(box);
+}
+function tip(){
+  if(solved) return;
+  helped=true;
+  if(tipLevel===0){ tipLevel=1; $("badge").classList.add("on"); setMsg("Erster Tipp: das Schild oben. Noch ein Tipp zeigt einen Hinweis. Diese Aufgabe zählt nicht für die Serie.","info"); return; }
+  if(tipLevel===1){ tipLevel=2; $("hint").classList.add("show"); setMsg("Hinweis eingeblendet. Noch ein Tipp füllt eine zufällige Lücke.","info"); return; }
+  const open=gaps.filter(g=>!g.el.classList.contains("hint") && !isRight(g));
+  if(!open.length){ setMsg("Alles ausgefüllt. Klick auf Prüfen.","info"); return; }
+  reveal(open[randInt(open.length)]);
+  setMsg("Eine Lücke wurde gefüllt (gelb). Diese Aufgabe zählt nicht für die Serie.","info");
+}
+function showRule(){ $("rule").classList.add("show"); if(!solved) helped=true; setMsg("Regel eingeblendet. Diese Aufgabe zählt nicht für die Serie.","info"); }
+function showSolution(){
+  if(solved) return;
+  gaps.forEach(g=>{ if(!g.el.classList.contains("hint")) reveal(g); });
+  $("badge").classList.add("on"); $("hint").classList.add("show"); $("rule").classList.add("show");
+  helped=true; solved=true; streak=0; flashStreak();
+  const key=String(order[pos]); if(!done[key]) done[key]="helped";
+  lockAll(); $("bSolve").disabled=true;
+  const left=order.filter(i=>!done[String(i)]).length;
+  setMsg("Lösung angezeigt. Die Serie startet neu."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
+  updateStats(); save();
+}
+
+/* ---------- Navigation ---------- */
+function nextTask(){
+  for(let s=1;s<=order.length;s++){ const i=(pos+s)%order.length; if(!done[String(order[i])]){ gotoPos(i); return; } }
+  if(solved) setMsg("Runde durch. Starte oben eine neue Runde oder wähle einen anderen Modus.","ok");
+}
+function randomTask(){
+  const open=order.map((_,i)=>i).filter(i=>i!==pos && !done[String(order[i])]);
+  if(!open.length){ nextTask(); return; }
+  gotoPos(open[randInt(open.length)]);
+}
+function clearAll(){
+  if(!confirm("Fortschritt und Rekord löschen?")) return;
+  best=0; try{ localStorage.removeItem(STORE); }catch(e){} newRound(T.modes[0].id);
+}
+
+/* Leertaste (oder Enter) = nächste Aufgabe, sobald geprüft wurde */
+document.addEventListener("keydown",e=>{
+  if((!solved && !checked) || e.ctrlKey||e.metaKey||e.altKey) return;
+  const t=e.target;
+  if(t && t.tagName==="INPUT" && t.type==="text" && !t.disabled && !t.readOnly) return;
+  const space=(e.key===" "||e.key==="Spacebar");
+  if(solved && (space||e.key==="Enter")){ e.preventDefault(); nextTask(); }
+  else if(space){ e.preventDefault(); nextTask(); }
+  else if(e.key==="Enter"){ const bad=gaps.find(g=>g.kind==="input" && g.el.classList.contains("bad")); if(bad){ e.preventDefault(); bad.el.focus(); } }
+});
+document.addEventListener("keyup",e=>{
+  if((solved||checked) && (e.key===" "||e.key==="Spacebar") && e.target && e.target.tagName==="BUTTON") e.preventDefault();
+});
+
+/* ---------- Effekte ---------- */
+function banner(t){ const b=$("banner"); b.textContent=t; b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }
+const cvs=$("fx"), cx=cvs.getContext("2d"); let parts=[], anim=false;
+function size(){ cvs.width=innerWidth*devicePixelRatio; cvs.height=innerHeight*devicePixelRatio; }
+addEventListener("resize",size); size();
+function confetti(n,small){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols=["#2f6fed","#1e8a4c","#f0b24a","#e0457b","#8e5cf7","#16b3c4"];
+  const ox=innerWidth*0.5, oy=small?innerHeight*0.45:innerHeight*0.3;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, sp=(small?3:5)+Math.random()*(small?4:9);
+    parts.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(small?2:4),g:.18+Math.random()*.1,
+      w:5+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,
+      c:cols[randInt(cols.length)],life:110+Math.random()*60});
+  }
+  if(!anim){ anim=true; requestAnimationFrame(tick); }
+}
+function tick(){
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+  for(const p of parts){
+    p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.vx*=.992; p.r+=p.vr; p.life--;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=Math.min(1,p.life/40);
+    cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
+  }
+  if(parts.length) requestAnimationFrame(tick); else { anim=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* ---------- Sonderzeichen ---------- */
+(T.keys||"").split("").forEach(ch=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=ch; b.title=ch;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.addEventListener("click",()=>{
+    let f=lastField;
+    const ok=x=>x && !x.disabled && !x.readOnly && document.body.contains(x);
+    if(!ok(f)){ const g=gaps.find(x=>x.kind==="input" && ok(x.el) && !x.el.value); f=g&&g.el; }
+    if(!f) return;
+    f.focus();
+    const s0=f.selectionStart??f.value.length, e0=f.selectionEnd??f.value.length;
+    f.value=f.value.slice(0,s0)+ch+f.value.slice(e0);
+    f.setSelectionRange(s0+1,s0+1);
+    f.classList.remove("bad","ok");
+  });
+  $("keys").appendChild(b);
+});
+if(!T.keys) $("keys").hidden=true;
+
+/* ---------- Start ---------- */
+document.title=T.title; $("title").textContent=T.title; $("intro").textContent=T.intro;
+T.modes.forEach(m=>{ const b=document.createElement("button"); b.className="mode"; b.dataset.mode=m.id; b.textContent=m.label; b.onclick=()=>newRound(m.id); $("modes").appendChild(b); });
+$("bCheck").onclick=check; $("bTip").onclick=tip; $("bRule").onclick=showRule; $("bSolve").onclick=showSolution;
+$("bNext").onclick=nextTask; $("bRandom").onclick=randomTask; $("bReset").onclick=()=>newRound(mode); $("bClear").onclick=clearAll;
+$("accent").addEventListener("change",save);
+if(load()) gotoPos(pos); else newRound(T.modes[0].id);
+})();
+</script>
+</body>
+</html>

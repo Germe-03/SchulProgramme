@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<!-- Erzeugt aus _bausteine/vorlage.html + Daten-Datei mit build.py. Nicht von Hand ändern. -->
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1b2433; --muted:#5d6b82; --line:#d9e0ec;
+  --blue:#1f3a5f; --blue-soft:#eaf0f8; --green:#1e8a4c; --green-soft:#dff5e8;
+  --red:#c0392b; --red-soft:#fde4e1; --amber:#b9770e; --amber-soft:#fdf0d5; --accent:#2f6fed;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151f; --card:#18202e; --ink:#e8edf6; --muted:#9aa8bf; --line:#2a3548;
+    --blue:#8fb4ff; --blue-soft:#1f2b40; --green:#4cd08a; --green-soft:#16372a;
+    --red:#ff7a6b; --red-soft:#40201d; --amber:#f0b24a; --amber-soft:#3b2f14; --accent:#6a9bff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10151f; --card:#18202e; --ink:#e8edf6; --muted:#9aa8bf; --line:#2a3548;
+  --blue:#8fb4ff; --blue-soft:#1f2b40; --green:#4cd08a; --green-soft:#16372a;
+  --red:#ff7a6b; --red-soft:#40201d; --amber:#f0b24a; --amber-soft:#3b2f14; --accent:#6a9bff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0;color:var(--blue)}
+.pills{display:flex;gap:8px;align-items:center}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem;white-space:nowrap}
+#streakPill.hot{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+#streakPill.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-4deg)}100%{transform:scale(1)}}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mode{font:inherit;font-weight:600;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.mode:hover{background:var(--blue-soft)}
+.mode.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .5s ease}
+.round{color:var(--muted);font-size:.85rem;margin:0 2px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.intro{color:var(--muted);margin:0 0 10px;font-size:.95rem}
+.badge{display:none;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.badge.on{display:inline-block;animation:slide .35s ease}
+.vhint{display:none;color:var(--amber);font-weight:600;margin:0 0 10px}
+.vhint.show{display:block;animation:slide .35s ease}
+.vhint .de{display:block;color:var(--muted);font-weight:500;font-style:italic;margin-top:2px}
+.rule{display:none;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
+.rule.show{display:block;animation:slide .35s ease}
+.rule b{color:var(--amber)}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.passage{background:var(--blue-soft);border-radius:12px;padding:12px 14px;margin:0 0 14px;line-height:1.6}
+.passage p{margin:0 0 8px}.passage p:last-child{margin:0}
+.task{font-size:1.15rem;line-height:2.3}
+.task .line{margin:0 0 6px}
+input.gap{font:inherit;font-weight:600;min-width:6ch;padding:3px 8px;margin:0 2px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:8px;outline:none;vertical-align:baseline}
+input.gap:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.gap.ok{border-color:var(--green)!important;background:var(--green-soft)!important;animation:okp .45s ease}
+.gap.bad{border-color:var(--red)!important;background:var(--red-soft)!important;animation:shake .4s}
+.gap.hint{border-color:var(--amber)!important;background:var(--amber-soft)!important}
+.choice{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle;margin:0 2px;padding:3px;border:2px solid transparent;border-radius:10px;line-height:1.3}
+.choice button{font:inherit;font-size:.95rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.choice button:hover{border-color:var(--accent)}
+.choice button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice.hint button.sel{background:var(--amber);border-color:var(--amber)}
+.choice.ok button.sel{background:var(--green);border-color:var(--green)}
+.choice.bad button.sel{background:var(--red);border-color:var(--red)}
+.choice[aria-disabled="true"] button{cursor:default}
+@keyframes okp{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cmpi{display:inline-block;vertical-align:middle;border:2px solid var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 10px;margin:0 2px;line-height:1.35;font-weight:600;min-width:9ch;animation:slide .35s ease}
+.cmpi .lbl{font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.cmpi .r{display:block;text-align:left;color:var(--green)}
+.cmpi .m{display:block;text-align:right;color:var(--red)}
+.cmpi b{font-weight:900}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.keys button{min-width:42px;height:42px;font:inherit;font-size:1.1rem;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--blue-soft);color:var(--blue);cursor:pointer;padding:0 8px;touch-action:manipulation}
+.keys button:hover{background:var(--card);border-color:var(--accent)}
+.keys button:active{transform:scale(.92)}
+.msg{min-height:26px;margin:12px 2px 0;font-weight:600}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}.msg.info{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.b{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;cursor:pointer;transition:transform .1s,background .15s}
+button.b:hover{background:var(--blue-soft)}
+button.b:active{transform:scale(.97)}
+button.b.main{background:var(--accent);border-color:var(--accent);color:#fff}
+button.b.main:hover{filter:brightness(1.08);background:var(--accent)}
+button.b.tip{border-color:var(--amber);color:var(--amber)}
+button.b:disabled{opacity:.5;cursor:default}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.85rem;margin-top:14px}
+.foot label{cursor:pointer}
+.foot button{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#banner{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.5);opacity:0;z-index:60;pointer-events:none;
+  background:var(--card);border:2px solid var(--amber);border-radius:18px;padding:16px 26px;font-size:1.6rem;font-weight:800;color:var(--amber);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#banner.go{animation:banner 2.1s ease forwards}
+@keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+@media (max-width:520px){.task{font-size:1.05rem}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="banner"></div>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <div class="pills">
+      <span class="pill" id="streakPill">🔥 <span id="streak">0</span> in Folge</span>
+      <span class="pill" id="score">0 / 0</span>
+    </div>
+  </header>
+  <div class="modes" id="modes"></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <p class="round" id="round"></p>
+
+  <section class="card" aria-live="polite">
+    <p class="intro" id="intro"></p>
+    <span class="badge" id="badge"></span>
+    <p class="vhint" id="hint"></p>
+    <div class="rule" id="rule"></div>
+    <div class="passage" id="passage" hidden></div>
+    <div class="task" id="task"></div>
+    <div class="keys" id="keys" aria-label="Sonderzeichen"></div>
+    <div class="msg info" id="msg"></div>
+    <div class="btns">
+      <button class="b main" id="bCheck">Prüfen</button>
+      <button class="b tip" id="bTip">Tipp</button>
+      <button class="b tip" id="bRule">Regel zeigen</button>
+      <button class="b" id="bSolve">Lösung zeigen</button>
+    </div>
+    <div class="btns">
+      <button class="b" id="bNext">Nächste Aufgabe (Leertaste)</button>
+      <button class="b" id="bRandom">Zufällige Aufgabe</button>
+      <button class="b" id="bReset">Neue Runde</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <label><input type="checkbox" id="accent"> Akzente beim Prüfen ignorieren</label>
+    <span>Rekord: <b id="best">0</b> in Folge · <button id="bClear">Fortschritt löschen</button></span>
+  </div>
+</div>
+
+<script>
+/*__DATA__*/
+</script>
+<script>
+"use strict";
+(function(){
+const T = window.TRAINER;
+const $ = id => document.getElementById(id);
+const STORE = "luecken_" + T.id + "_v1";
+
+/* ---------- Zustand ---------- */
+let mode = T.modes[0].id, order = [], done = {}, pos = 0;
+let streak = 0, best = 0, helped = false, solved = false, checked = false, tipLevel = 0;
+let gaps = [];          // {kind:"input"|"choice", el, ans:[...], opts, val(), set(v), wrap}
+let lastField = null;
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function randInt(n){ return Math.floor(Math.random()*n); }
+const modeOf = id => T.modes.find(m=>m.id===id) || T.modes[0];
+const item = () => T.items[order[pos]];
+
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORE)||"{}");
+    best = s.best||0; $("accent").checked = !!s.accent;
+    if(Array.isArray(s.order) && s.order.length && s.order.every(i=>T.items[i]) && T.modes.some(m=>m.id===s.mode)){
+      mode = s.mode; order = s.order; done = s.done||{}; pos = Math.min(s.pos||0, order.length-1); return true;
+    }
+  }catch(e){}
+  return false;
+}
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({mode,order,done,pos,best,accent:$("accent").checked})); }catch(e){} }
+
+function newRound(m){
+  mode = m; done = {}; streak = 0;
+  const md = modeOf(m);
+  let idx = T.items.map((_,i)=>i);
+  if(md.groups && md.groups.length) idx = idx.filter(i=>md.groups.includes(T.items[i].group));
+  idx = shuffle(idx);
+  if(md.pick>0) idx = idx.slice(0, md.pick);
+  order = idx; pos = 0; save(); gotoPos(0);
+}
+
+/* ---------- Vergleich und Normalisierung ---------- */
+const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+function norm(s){
+  s = String(s).toLowerCase().replace(/\s+/g," ").trim().replace(/^[\s.,;:!?¡¿"'«»()]+|[\s.,;:!?¡¿"'«»()]+$/g,"");
+  return $("accent").checked ? strip(s) : s;
+}
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function diffParts(mine, ans){
+  const A=mine.toLowerCase(), B=ans.toLowerCase();
+  let p=0; while(p<A.length && p<B.length && A[p]===B[p]) p++;
+  let s=0; while(s<A.length-p && s<B.length-p && A[A.length-1-s]===B[B.length-1-s]) s++;
+  const f=t=>{ const mid=t.slice(p,t.length-s); return esc(t.slice(0,p))+"<b>"+(mid?esc(mid):"_")+"</b>"+esc(t.slice(t.length-s)); };
+  return [f(mine), f(ans)];
+}
+const isRight = g => { const v=norm(g.val()); return v!=="" && g.ans.some(a=>norm(a)===v); };
+
+/* ---------- Aufbau einer Aufgabe ---------- */
+function setMsg(t,cls){ const m=$("msg"); m.textContent=t; m.className="msg "+(cls||"info"); }
+
+function buildTask(it){
+  const task=$("task"); task.innerHTML=""; gaps=[];
+  let gi=0;
+  it.q.split("\n").forEach(line=>{
+    const div=document.createElement("div"); div.className="line";
+    const parts=line.split("___");
+    parts.forEach((txt,k)=>{
+      if(txt) div.appendChild(document.createTextNode(txt));
+      if(k<parts.length-1){ div.appendChild(makeGap(it, gi)); gi++; }
+    });
+    task.appendChild(div);
+  });
+}
+function makeGap(it, gi){
+  const ans = it.a[gi];
+  const opts = it.opts && it.opts[gi];
+  if(opts){
+    const box=document.createElement("span"); box.className="choice gap"; box.setAttribute("role","group");
+    let value="";
+    const g={kind:"choice", el:box, ans, opts, val:()=>value, set:v=>{ value=v; [...box.children].forEach(b=>b.classList.toggle("sel", b.textContent===v)); }};
+    opts.forEach(o=>{
+      const b=document.createElement("button"); b.type="button"; b.textContent=o;
+      b.addEventListener("click",()=>{ if(box.getAttribute("aria-disabled")==="true") return; g.set(o); box.classList.remove("ok","bad"); });
+      box.appendChild(b);
+    });
+    gaps.push(g); return box;
+  }
+  const e=document.createElement("input");
+  e.type="text"; e.className="gap"; e.autocomplete="off"; e.spellcheck=false; e.autocapitalize="off"; e.setAttribute("autocorrect","off");
+  const longest=Math.max(...ans.map(a=>a.length));
+  e.style.width=Math.max(6, longest+2)+"ch";
+  const g={kind:"input", el:e, ans, val:()=>e.value, set:v=>{ e.value=v; }};
+  e.addEventListener("input",()=>e.classList.remove("ok","bad"));
+  e.addEventListener("focus",()=>{ lastField=e; });
+  e.addEventListener("keydown",ev=>{
+    if(ev.key!=="Enter") return;
+    ev.preventDefault();
+    const inputs=gaps.filter(x=>x.kind==="input" && !x.el.disabled && !x.el.readOnly).map(x=>x.el);
+    const at=inputs.indexOf(e);
+    if(at>=0 && at<inputs.length-1) inputs[at+1].focus(); else check();
+  });
+  gaps.push(g); return e;
+}
+
+function gotoPos(p){
+  pos=p; helped=false; solved=false; checked=false; tipLevel=0;
+  const it=item();
+  const bd=$("badge"); bd.classList.remove("on"); bd.textContent=it.tag;
+  const hn=$("hint"); hn.classList.remove("show");
+  hn.innerHTML="Hinweis: "+esc(it.hint)+(it.de?'<span class="de">'+esc(it.de)+'</span>':"");
+  const r=$("rule"); r.classList.remove("show"); r.innerHTML=T.rules[it.rule]||"";
+  const ps=$("passage");
+  if(it.text){ ps.hidden=false; ps.innerHTML=it.text.split(/\n+/).map(t=>"<p>"+esc(t)+"</p>").join(""); }
+  else { ps.hidden=true; ps.innerHTML=""; }
+  buildTask(it);
+  setMsg(gaps.some(g=>g.kind==="input") ? "Mit Enter springst du zur nächsten Lücke, im letzten Feld wird geprüft." : "Wähle bei jeder Frage eine Antwort und klick auf Prüfen.","info");
+  $("bCheck").disabled=false; $("bTip").disabled=false; $("bSolve").disabled=false;
+  updateStats(); save();
+  const first=gaps.find(g=>g.kind==="input"); if(first) first.el.focus({preventScroll:true});
+}
+
+function updateStats(){
+  const n=Object.keys(done).length, tot=order.length;
+  $("score").textContent=n+" / "+tot;
+  $("barFill").style.width=(tot?n/tot*100:0)+"%";
+  $("streak").textContent=streak; $("best").textContent=best;
+  $("streakPill").classList.toggle("hot", streak>=3);
+  $("round").textContent="Aufgabe "+(pos+1)+" von "+tot+" · "+modeOf(mode).label;
+  document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on", b.dataset.mode===mode));
+}
+
+/* ---------- Prüfen ---------- */
+function mark(g, ok){
+  g.el.classList.remove("ok","bad"); void g.el.offsetWidth; g.el.classList.add(ok?"ok":"bad");
+}
+function lockAll(){
+  gaps.forEach(g=>{ if(g.kind==="input") g.el.disabled=true; else g.el.setAttribute("aria-disabled","true"); });
+  $("bCheck").disabled=true; $("bTip").disabled=true;
+  if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
+}
+function check(){
+  if(solved) return;
+  let allOk=true;
+  gaps.forEach(g=>{
+    if(g.el.classList.contains("hint")) return;
+    const ok=isRight(g); mark(g, ok); if(!ok) allOk=false;
+  });
+  if(allOk){ win(); return; }
+  if(streak>0){ streak=0; flashStreak(); }
+  checked=true; updateStats();
+  setMsg("Rote Lücken sind falsch, die Serie startet neu. Leertaste = nächste Aufgabe. Zum Verbessern in die rote Lücke klicken oder Enter drücken.","bad");
+  if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
+}
+function win(){
+  solved=true;
+  const key=String(order[pos]);
+  if(!helped){ streak++; done[key]="ok"; if(streak>best) best=streak; }
+  else if(!done[key]) done[key]="helped";
+  gaps.forEach(g=>{ if(!g.el.classList.contains("hint")) g.el.classList.add("ok"); });
+  lockAll();
+  const left=order.filter(i=>!done[String(i)]).length;
+  setMsg((helped?"Geschafft, aber mit Hilfe. Zählt für die Serie nicht.":"Richtig! "+streak+" in Folge.")+(left?" Leertaste = nächste Aufgabe.":""),"ok");
+  updateStats(); save(); flashStreak();
+  if(!helped) celebrate(streak);
+  if(!left) setTimeout(()=>{ banner("Runde geschafft!"); confetti(260); setMsg("Runde geschafft! Starte oben eine neue Runde oder wähle einen anderen Modus.","ok"); },900);
+}
+function celebrate(s){
+  if(s===3){ banner("3 in Folge! 🔥"); confetti(60); }
+  else if(s===5){ banner("5 in Folge! 🎉"); confetti(160); }
+  else if(s===10){ banner("10 in Folge! 🏆"); confetti(260); }
+  else if(s>10 && s%5===0){ banner(s+" in Folge! 🚀"); confetti(220); }
+  else confetti(18,true);
+}
+function flashStreak(){ const p=$("streakPill"); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); }
+
+/* ---------- Tipps ---------- */
+// Lücke mit der Musterlösung füllen; stand etwas Falsches drin, wird es zum Vergleichen gezeigt
+function reveal(g){
+  const mine=String(g.val()).trim(), ans=g.ans[0];
+  g.set(ans); g.el.classList.remove("ok","bad"); g.el.classList.add("hint");
+  if(g.kind==="input") g.el.readOnly=true; else g.el.setAttribute("aria-disabled","true");
+  if(g.kind!=="input" || !mine || norm(mine)===norm(ans)) return;
+  const [m,r]=diffParts(mine, ans);
+  const box=document.createElement("span"); box.className="cmpi";
+  box.innerHTML='<span class="r"><span class="lbl">richtig</span>'+r+'</span><span class="m"><span class="lbl">deine Eingabe</span>'+m+'</span>';
+  g.el.style.display="none"; g.el.after(box);
+}
+function tip(){
+  if(solved) return;
+  helped=true;
+  if(tipLevel===0){ tipLevel=1; $("badge").classList.add("on"); setMsg("Erster Tipp: das Schild oben. Noch ein Tipp zeigt einen Hinweis. Diese Aufgabe zählt nicht für die Serie.","info"); return; }
+  if(tipLevel===1){ tipLevel=2; $("hint").classList.add("show"); setMsg("Hinweis eingeblendet. Noch ein Tipp füllt eine zufällige Lücke.","info"); return; }
+  const open=gaps.filter(g=>!g.el.classList.contains("hint") && !isRight(g));
+  if(!open.length){ setMsg("Alles ausgefüllt. Klick auf Prüfen.","info"); return; }
+  reveal(open[randInt(open.length)]);
+  setMsg("Eine Lücke wurde gefüllt (gelb). Diese Aufgabe zählt nicht für die Serie.","info");
+}
+function showRule(){ $("rule").classList.add("show"); if(!solved) helped=true; setMsg("Regel eingeblendet. Diese Aufgabe zählt nicht für die Serie.","info"); }
+function showSolution(){
+  if(solved) return;
+  gaps.forEach(g=>{ if(!g.el.classList.contains("hint")) reveal(g); });
+  $("badge").classList.add("on"); $("hint").classList.add("show"); $("rule").classList.add("show");
+  helped=true; solved=true; streak=0; flashStreak();
+  const key=String(order[pos]); if(!done[key]) done[key]="helped";
+  lockAll(); $("bSolve").disabled=true;
+  const left=order.filter(i=>!done[String(i)]).length;
+  setMsg("Lösung angezeigt. Die Serie startet neu."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
+  updateStats(); save();
+}
+
+/* ---------- Navigation ---------- */
+function nextTask(){
+  for(let s=1;s<=order.length;s++){ const i=(pos+s)%order.length; if(!done[String(order[i])]){ gotoPos(i); return; } }
+  if(solved) setMsg("Runde durch. Starte oben eine neue Runde oder wähle einen anderen Modus.","ok");
+}
+function randomTask(){
+  const open=order.map((_,i)=>i).filter(i=>i!==pos && !done[String(order[i])]);
+  if(!open.length){ nextTask(); return; }
+  gotoPos(open[randInt(open.length)]);
+}
+function clearAll(){
+  if(!confirm("Fortschritt und Rekord löschen?")) return;
+  best=0; try{ localStorage.removeItem(STORE); }catch(e){} newRound(T.modes[0].id);
+}
+
+/* Leertaste (oder Enter) = nächste Aufgabe, sobald geprüft wurde */
+document.addEventListener("keydown",e=>{
+  if((!solved && !checked) || e.ctrlKey||e.metaKey||e.altKey) return;
+  const t=e.target;
+  if(t && t.tagName==="INPUT" && t.type==="text" && !t.disabled && !t.readOnly) return;
+  const space=(e.key===" "||e.key==="Spacebar");
+  if(solved && (space||e.key==="Enter")){ e.preventDefault(); nextTask(); }
+  else if(space){ e.preventDefault(); nextTask(); }
+  else if(e.key==="Enter"){ const bad=gaps.find(g=>g.kind==="input" && g.el.classList.contains("bad")); if(bad){ e.preventDefault(); bad.el.focus(); } }
+});
+document.addEventListener("keyup",e=>{
+  if((solved||checked) && (e.key===" "||e.key==="Spacebar") && e.target && e.target.tagName==="BUTTON") e.preventDefault();
+});
+
+/* ---------- Effekte ---------- */
+function banner(t){ const b=$("banner"); b.textContent=t; b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }
+const cvs=$("fx"), cx=cvs.getContext("2d"); let parts=[], anim=false;
+function size(){ cvs.width=innerWidth*devicePixelRatio; cvs.height=innerHeight*devicePixelRatio; }
+addEventListener("resize",size); size();
+function confetti(n,small){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols=["#2f6fed","#1e8a4c","#f0b24a","#e0457b","#8e5cf7","#16b3c4"];
+  const ox=innerWidth*0.5, oy=small?innerHeight*0.45:innerHeight*0.3;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, sp=(small?3:5)+Math.random()*(small?4:9);
+    parts.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(small?2:4),g:.18+Math.random()*.1,
+      w:5+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,
+      c:cols[randInt(cols.length)],life:110+Math.random()*60});
+  }
+  if(!anim){ anim=true; requestAnimationFrame(tick); }
+}
+function tick(){
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+  for(const p of parts){
+    p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.vx*=.992; p.r+=p.vr; p.life--;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=Math.min(1,p.life/40);
+    cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
+  }
+  if(parts.length) requestAnimationFrame(tick); else { anim=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* ---------- Sonderzeichen ---------- */
+(T.keys||"").split("").forEach(ch=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=ch; b.title=ch;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.addEventListener("click",()=>{
+    let f=lastField;
+    const ok=x=>x && !x.disabled && !x.readOnly && document.body.contains(x);
+    if(!ok(f)){ const g=gaps.find(x=>x.kind==="input" && ok(x.el) && !x.el.value); f=g&&g.el; }
+    if(!f) return;
+    f.focus();
+    const s0=f.selectionStart??f.value.length, e0=f.selectionEnd??f.value.length;
+    f.value=f.value.slice(0,s0)+ch+f.value.slice(e0);
+    f.setSelectionRange(s0+1,s0+1);
+    f.classList.remove("bad","ok");
+  });
+  $("keys").appendChild(b);
+});
+if(!T.keys) $("keys").hidden=true;
+
+/* ---------- Start ---------- */
+document.title=T.title; $("title").textContent=T.title; $("intro").textContent=T.intro;
+T.modes.forEach(m=>{ const b=document.createElement("button"); b.className="mode"; b.dataset.mode=m.id; b.textContent=m.label; b.onclick=()=>newRound(m.id); $("modes").appendChild(b); });
+$("bCheck").onclick=check; $("bTip").onclick=tip; $("bRule").onclick=showRule; $("bSolve").onclick=showSolution;
+$("bNext").onclick=nextTask; $("bRandom").onclick=randomTask; $("bReset").onclick=()=>newRound(mode); $("bClear").onclick=clearAll;
+$("accent").addEventListener("change",save);
+if(load()) gotoPos(pos); else newRound(T.modes[0].id);
+})();
+</script>
+</body>
+</html>
