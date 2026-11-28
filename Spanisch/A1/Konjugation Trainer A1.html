@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konjugation Trainer A1</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1b2433; --muted:#5d6b82; --line:#d9e0ec;
+  --blue:#1f3a5f; --blue-soft:#eaf0f8; --green:#1e8a4c; --green-soft:#dff5e8;
+  --red:#c0392b; --red-soft:#fde4e1; --amber:#b9770e; --amber-soft:#fdf0d5; --accent:#2f6fed;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10151f; --card:#18202e; --ink:#e8edf6; --muted:#9aa8bf; --line:#2a3548;
+    --blue:#8fb4ff; --blue-soft:#1f2b40; --green:#4cd08a; --green-soft:#16372a;
+    --red:#ff7a6b; --red-soft:#40201d; --amber:#f0b24a; --amber-soft:#3b2f14; --accent:#6a9bff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10151f; --card:#18202e; --ink:#e8edf6; --muted:#9aa8bf; --line:#2a3548;
+  --blue:#8fb4ff; --blue-soft:#1f2b40; --green:#4cd08a; --green-soft:#16372a;
+  --red:#ff7a6b; --red-soft:#40201d; --amber:#f0b24a; --amber-soft:#3b2f14; --accent:#6a9bff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.25rem;margin:0;color:var(--blue)}
+.pills{display:flex;gap:8px;align-items:center}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem;white-space:nowrap}
+#streakPill.hot{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+#streakPill.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-4deg)}100%{transform:scale(1)}}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .5s ease}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:.85rem;cursor:pointer}
+.chip.done{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.chip.helped{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.chip.cur{outline:2px solid var(--accent);outline-offset:1px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.verb{font-size:2rem;font-weight:800;color:var(--blue);letter-spacing:.02em;margin:0;text-transform:uppercase}
+.mean{color:var(--muted);font-style:italic;margin:0 0 12px}
+.rule{display:none;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
+.rule.show{display:block;animation:slide .35s ease}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.rule b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:minmax(120px,1fr) 1.4fr;gap:8px;align-items:center}
+.pron{background:var(--blue-soft);border-radius:10px;padding:10px 12px;font-weight:600;min-height:46px;display:flex;align-items:center}
+.pron.ok{background:var(--green-soft);color:var(--green)}
+input.f{width:100%;min-height:46px;padding:8px 12px;font:inherit;font-weight:600;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;outline:none}
+input.f:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+input.f.ok{border-color:var(--green);background:var(--green-soft);animation:ok .45s ease}
+input.f.bad{border-color:var(--red);background:var(--red-soft);animation:shake .4s}
+input.f.hint{border-color:var(--amber);background:var(--amber-soft)}
+input.f.pr{text-align:center;font-weight:600}
+@keyframes ok{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.keys button{min-width:42px;height:42px;font:inherit;font-size:1.1rem;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--blue-soft);color:var(--blue);cursor:pointer;padding:0 8px;touch-action:manipulation}
+.keys button:hover{background:var(--card);border-color:var(--accent)}
+.keys button:active{transform:scale(.92)}
+.msg{min-height:26px;margin:12px 2px 0;font-weight:600}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}.msg.info{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.b{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;cursor:pointer;transition:transform .1s,background .15s}
+button.b:hover{background:var(--blue-soft)}
+button.b:active{transform:scale(.97)}
+button.b.main{background:var(--accent);border-color:var(--accent);color:#fff}
+button.b.main:hover{filter:brightness(1.08);background:var(--accent)}
+button.b.tip{border-color:var(--amber);color:var(--amber)}
+button.b:disabled{opacity:.5;cursor:default}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.85rem;margin-top:14px}
+.foot label{cursor:pointer}
+.foot button{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#banner{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.5);opacity:0;z-index:60;pointer-events:none;
+  background:var(--card);border:2px solid var(--amber);border-radius:18px;padding:16px 26px;font-size:1.6rem;font-weight:800;color:var(--amber);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#banner.go{animation:banner 2.1s ease forwards}
+@keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.pron{min-height:40px}.verb{font-size:1.7rem}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="banner"></div>
+<div class="wrap">
+  <header>
+    <h1>Konjugation Trainer A1</h1>
+    <div class="pills">
+      <span class="pill" id="streakPill">🔥 <span id="streak">0</span> in Folge</span>
+      <span class="pill" id="score">0 / 20</span>
+    </div>
+  </header>
+  <div class="bar"><i id="barFill"></i></div>
+
+  <section class="card" aria-live="polite">
+    <h2 class="verb" id="verb"></h2>
+    <p class="mean" id="mean"></p>
+    <div class="rule" id="rule"></div>
+    <div class="grid" id="grid"></div>
+    <div class="keys" id="keys" aria-label="Sonderzeichen"></div>
+    <div class="msg info" id="msg">Konjugiere im Presente. Mit Enter springst du zum nächsten Feld.</div>
+    <div class="btns">
+      <button class="b main" id="bCheck">Prüfen</button>
+      <button class="b tip" id="bFill">Tipp: Lücke füllen</button>
+      <button class="b tip" id="bRule">Tipp: Regel zeigen</button>
+      <button class="b" id="bSolve">Lösung zeigen</button>
+    </div>
+    <div class="btns">
+      <button class="b" id="bNext">Nächstes Verb</button>
+      <button class="b" id="bRandom">Zufälliges Verb</button>
+      <button class="b" id="bReset">Neu starten</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <label><input type="checkbox" id="accent"> Akzente beim Prüfen ignorieren</label>
+    <span>Rekord: <b id="best">0</b> in Folge · <button id="bClear">Fortschritt löschen</button></span>
+  </div>
+</div>
+
+<script>
+"use strict";
+const PRON = ["yo","tú","él / ella / usted","nosotros / nosotras","vosotros / vosotras","ellos / ellas / ustedes"];
+const PRON_OK = [["yo"],["tu"],["el","ella","usted"],["nosotros","nosotras"],["vosotros","vosotras"],["ellos","ellas","ustedes"]];
+
+const RULES = {
+  ar:  "<b>Regel -ar:</b> Stamm (habl-) bleibt, Endungen: -o, -as, -a, -amos, -áis, -an.",
+  er:  "<b>Regel -er:</b> Stamm (com-) bleibt, Endungen: -o, -es, -e, -emos, -éis, -en.",
+  ir:  "<b>Regel -ir:</b> wie -er, nur bei nosotros -imos und bei vosotros -ís. Endungen: -o, -es, -e, -imos, -ís, -en.",
+  refl:"<b>Regel reflexive Verben:</b> Vor dem Verb steht ein Reflexivpronomen: me, te, se, nos, os, se. Das Verb selbst wird regelmässig konjugiert.",
+  ie:  "<b>Regel Stammwechsel e → ie:</b> Bei yo, tú, él, ellos wird der Vokal im Stamm betont und ändert sich. Bei nosotros und vosotros bleibt er e. Endungen wie bei -er bzw. -ir.",
+  ue:  "<b>Regel Stammwechsel o → ue:</b> Gleiches Prinzip wie e → ie. Bei yo, tú, él, ellos wird o zu ue, bei nosotros und vosotros bleibt o.",
+  i:   "<b>Regel Stammwechsel e → i</b> (nur Verben auf -ir): Bei yo, tú, él, ellos wird e zu i. Bei nosotros und vosotros bleibt e.",
+  go:  "<b>Regel -go-Verben:</b> Nur die yo-Form ist unregelmässig (hago, salgo). Alle anderen Formen sind regelmässig.",
+  goie:"<b>Regel Kombination:</b> yo-Form mit -go (tengo, vengo) und zusätzlich Stammwechsel e → ie bei tú, él, ellos.",
+  ser: "<b>ser:</b> völlig unregelmässig, auswendig lernen. Steht für Identität, Herkunft, Beruf, Eigenschaften (Soy suizo. Es alto.).",
+  estar:"<b>estar:</b> fast regelmässig (-ar), aber yo = estoy und Akzente bei tú, él, vosotros, ellos. Steht für Ort und Befinden (Estoy en casa. Estoy bien.).",
+  irr: "<b>ir:</b> völlig unregelmässig, auswendig lernen. Mit ir a + Infinitiv bildest du die nahe Zukunft (Voy a estudiar = ich werde lernen)."
+};
+
+const V = [
+ ["hablar","sprechen (regelmässig, -ar)",["hablo","hablas","habla","hablamos","habláis","hablan"],"ar"],
+ ["comer","essen (regelmässig, -er)",["como","comes","come","comemos","coméis","comen"],"er"],
+ ["vivir","wohnen, leben (regelmässig, -ir)",["vivo","vives","vive","vivimos","vivís","viven"],"ir"],
+ ["trabajar","arbeiten (-ar)",["trabajo","trabajas","trabaja","trabajamos","trabajáis","trabajan"],"ar"],
+ ["beber","trinken (-er)",["bebo","bebes","bebe","bebemos","bebéis","beben"],"er"],
+ ["escribir","schreiben (-ir)",["escribo","escribes","escribe","escribimos","escribís","escriben"],"ir"],
+ ["llamarse","heissen (reflexiv)",["me llamo","te llamas","se llama","nos llamamos","os llamáis","se llaman"],"refl"],
+ ["ducharse","sich duschen (reflexiv)",["me ducho","te duchas","se ducha","nos duchamos","os ducháis","se duchan"],"refl"],
+ ["querer","wollen, mögen (e → ie)",["quiero","quieres","quiere","queremos","queréis","quieren"],"ie"],
+ ["poder","können (o → ue)",["puedo","puedes","puede","podemos","podéis","pueden"],"ue"],
+ ["dormir","schlafen (o → ue)",["duermo","duermes","duerme","dormimos","dormís","duermen"],"ue"],
+ ["pedir","bitten, bestellen (e → i)",["pido","pides","pide","pedimos","pedís","piden"],"i"],
+ ["preferir","bevorzugen (e → ie)",["prefiero","prefieres","prefiere","preferimos","preferís","prefieren"],"ie"],
+ ["hacer","machen, tun (yo: -go)",["hago","haces","hace","hacemos","hacéis","hacen"],"go"],
+ ["salir","ausgehen, hinausgehen (yo: -go)",["salgo","sales","sale","salimos","salís","salen"],"go"],
+ ["tener","haben (yo: -go und e → ie)",["tengo","tienes","tiene","tenemos","tenéis","tienen"],"goie"],
+ ["venir","kommen (yo: -go und e → ie)",["vengo","vienes","viene","venimos","venís","vienen"],"goie"],
+ ["ser","sein (Identität, Herkunft, Beruf)",["soy","eres","es","somos","sois","son"],"ser"],
+ ["estar","sein (Ort, Befinden)",["estoy","estás","está","estamos","estáis","están"],"estar"],
+ ["ir","gehen, fahren",["voy","vas","va","vamos","vais","van"],"irr"]
+];
+const N = V.length;
+const $ = id => document.getElementById(id);
+
+/* ---------- Zustand ---------- */
+let cur = 0, streak = 0, best = 0, helped = false, solved = false;
+let done = {};               // index -> "ok" | "helped"
+let hidden = new Set();      // versteckte Personen (Pronomen-Felder)
+let inputs = [], pronInputs = [];
+
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem("konjTrainerA1")||"{}");
+    done = s.done||{}; best = s.best||0; cur = Math.min(s.cur||0,N-1);
+    $("accent").checked = !!s.accent;
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem("konjTrainerA1", JSON.stringify({done,best,cur,accent:$("accent").checked})); }catch(e){}
+}
+
+/* ---------- Hilfsfunktionen ---------- */
+const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+function norm(s,ignoreAcc){
+  s = s.toLowerCase().replace(/\s+/g," ").trim();
+  return ignoreAcc ? strip(s) : s;
+}
+function pronOk(i,val){
+  const toks = strip(val.toLowerCase()).split(/[\s\/,;]+/).filter(Boolean);
+  return toks.length>0 && toks.every(t=>PRON_OK[i].includes(t));
+}
+function randInt(n){ return Math.floor(Math.random()*n); }
+
+/* ---------- Aufbau ---------- */
+function updateStats(){
+  const n = Object.keys(done).length;
+  $("score").textContent = n+" / "+N;
+  $("barFill").style.width = (n/N*100)+"%";
+  $("streak").textContent = streak;
+  $("best").textContent = best;
+  $("streakPill").classList.toggle("hot", streak>=3);
+}
+function setMsg(t,cls){ const m=$("msg"); m.textContent=t; m.className="msg "+(cls||"info"); }
+
+function gotoVerb(i){
+  cur = i; helped = false; solved = false;
+  const [inf,de,forms,rule] = V[i];
+  $("verb").textContent = inf; $("mean").textContent = de;
+  const r = $("rule"); r.classList.remove("show"); r.innerHTML = RULES[rule];
+  // ab dem 4. Verb fehlen zusätzlich 3 Pronomen
+  hidden = new Set();
+  if(i>=3){ while(hidden.size<3) hidden.add(randInt(6)); }
+  const g = $("grid"); g.innerHTML=""; inputs=[]; pronInputs=[];
+  for(let k=0;k<6;k++){
+    if(hidden.has(k)){
+      const p = mkInput(true,k); g.appendChild(p); pronInputs[k]=p;
+    }else{
+      const d = document.createElement("div"); d.className="pron"; d.textContent=PRON[k]; g.appendChild(d);
+      pronInputs[k]=null;
+    }
+    const f = mkInput(false,k); g.appendChild(f); inputs[k]=f;
+  }
+  setMsg(i>=3?"Konjugiere im Presente und ergänze auch die fehlenden Personen.":"Konjugiere im Presente. Mit Enter springst du zum nächsten Feld.","info");
+  $("bCheck").disabled=false; $("bFill").disabled=false; $("bSolve").disabled=false;
+  updateStats(); save();
+  const first = pronInputs[0]||inputs[0]; if(first) first.focus({preventScroll:true});
+}
+function mkInput(isPron,k){
+  const e = document.createElement("input");
+  e.type="text"; e.className="f"+(isPron?" pr":""); e.autocomplete="off"; e.spellcheck=false;
+  e.autocapitalize="off"; e.setAttribute("autocorrect","off");
+  e.placeholder = isPron ? "Person?" : "Form";
+  e.dataset.k=k; e.dataset.pron=isPron?"1":"0";
+  e.addEventListener("input",()=>{ e.classList.remove("bad","ok"); });
+  e.addEventListener("keydown",ev=>{
+    if(ev.key==="Enter"){
+      ev.preventDefault();
+      const all = fieldOrder(); const at = all.indexOf(e);
+      const nx = all.slice(at+1).find(x=>!x.disabled);
+      if(nx) nx.focus(); else check();
+    }
+  });
+  return e;
+}
+function fieldOrder(){
+  const arr=[]; for(let k=0;k<6;k++){ if(pronInputs[k]) arr.push(pronInputs[k]); arr.push(inputs[k]); } return arr;
+}
+
+/* ---------- Prüfen ---------- */
+function check(){
+  if(solved) return;
+  const ia = $("accent").checked; const forms = V[cur][2];
+  let allOk = true, firstBad = null, empty = 0;
+  for(let k=0;k<6;k++){
+    const f = inputs[k];
+    if(!f.classList.contains("hint")){
+      const ok = norm(f.value,ia)===norm(forms[k],ia);
+      if(!f.value.trim()) empty++;
+      f.classList.remove("ok","bad"); void f.offsetWidth; f.classList.add(ok?"ok":"bad");
+      if(!ok){ allOk=false; firstBad = firstBad||f; }
+    }
+    const p = pronInputs[k];
+    if(p && !p.classList.contains("hint")){
+      const ok = pronOk(k,p.value);
+      p.classList.remove("ok","bad"); void p.offsetWidth; p.classList.add(ok?"ok":"bad");
+      if(!ok){ allOk=false; firstBad = firstBad||p; }
+    }
+  }
+  if(allOk){ win(); }
+  else{
+    if(streak>0){ streak=0; flashStreak(); }
+    updateStats();
+    setMsg(empty? "Noch nicht ganz. Leere oder rote Felder: Tipp oder Regel nutzen." : "Rot markierte Felder sind falsch. Die Serie startet neu. Tipp: Regel zeigen hilft.","bad");
+    if(firstBad) firstBad.focus();
+  }
+}
+function win(){
+  solved = true;
+  const wasDone = !!done[cur];
+  if(!helped){
+    streak++;
+    if(!wasDone || done[cur]==="helped") done[cur]="ok";
+    if(streak>best) best=streak;
+  }else if(!done[cur]){ done[cur]="helped"; }
+  fieldOrder().forEach(f=>{ if(!f.classList.contains("hint")){f.classList.add("ok");} f.disabled=true; });
+  document.querySelectorAll(".pron").forEach(p=>p.classList.add("ok"));
+  $("bCheck").disabled=true; $("bFill").disabled=true;
+  const n = Object.keys(done).length;
+  let txt = helped ? "Geschafft, aber mit Hilfe. Zählt für die Serie nicht." : "Richtig! "+streak+" in Folge.";
+  setMsg(txt,"ok");
+  updateStats(); save(); flashStreak();
+  if(!helped) celebrate(streak);
+  if(n===N){ setTimeout(()=>{ banner("Alle 20 Verben geschafft!"); confetti(260); },900); }
+}
+function celebrate(s){
+  if(s===3){ banner("3 in Folge! 🔥"); confetti(60); }
+  else if(s===5){ banner("5 in Folge! 🎉"); confetti(160); }
+  else if(s===10){ banner("10 in Folge! 🏆"); confetti(260); }
+  else if(s>10 && s%5===0){ banner(s+" in Folge! 🚀"); confetti(220); }
+  else { confetti(18, true); }
+}
+function flashStreak(){ const p=$("streakPill"); p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); }
+
+/* ---------- Tipps ---------- */
+function tipFill(){
+  if(solved) return;
+  const ia = $("accent").checked; const forms=V[cur][2];
+  const cand=[];
+  for(let k=0;k<6;k++){
+    const f=inputs[k];
+    if(!f.classList.contains("hint") && norm(f.value,ia)!==norm(forms[k],ia)) cand.push([f,forms[k]]);
+    const p=pronInputs[k];
+    if(p && !p.classList.contains("hint") && !pronOk(k,p.value)) cand.push([p,PRON[k]]);
+  }
+  if(!cand.length){ setMsg("Alles ausgefüllt. Klick auf Prüfen.","info"); return; }
+  const [el,ans]=cand[randInt(cand.length)];
+  el.value=ans; el.classList.remove("bad","ok"); el.classList.add("hint"); el.readOnly=true;
+  helped = true;
+  setMsg("Eine Lücke wurde gefüllt (gelb). Dieses Verb zählt nicht für die Serie.","info");
+}
+function tipRule(){
+  $("rule").classList.add("show");
+  if(!solved) helped = true;
+  setMsg("Regel eingeblendet. Dieses Verb zählt nicht für die Serie.","info");
+}
+function showSolution(){
+  if(solved) return;
+  const forms=V[cur][2];
+  for(let k=0;k<6;k++){
+    inputs[k].value=forms[k]; inputs[k].classList.remove("bad","ok"); inputs[k].classList.add("hint"); inputs[k].disabled=true;
+    if(pronInputs[k]){ pronInputs[k].value=PRON[k]; pronInputs[k].classList.remove("bad","ok"); pronInputs[k].classList.add("hint"); pronInputs[k].disabled=true; }
+  }
+  $("rule").classList.add("show");
+  helped=true; solved=true; streak=0; flashStreak();
+  if(!done[cur]) done[cur]="helped";
+  $("bCheck").disabled=true; $("bFill").disabled=true; $("bSolve").disabled=true;
+  setMsg("Lösung angezeigt. Die Serie startet neu.","bad");
+  updateStats(); save();
+}
+
+/* ---------- Navigation ---------- */
+function nextVerb(){
+  for(let s=1;s<=N;s++){ const i=(cur+s)%N; if(!done[i]){ gotoVerb(i); return; } }
+  gotoVerb((cur+1)%N);
+}
+function randomVerb(){
+  const open=V.map((_,i)=>i).filter(i=>i!==cur && !done[i]);
+  const pool=open.length?open:V.map((_,i)=>i).filter(i=>i!==cur);
+  gotoVerb(pool[randInt(pool.length)]);
+}
+function resetAll(){
+  if(!confirm("Alle Verben wieder auf offen setzen?")) return;
+  done={}; streak=0; save(); gotoVerb(0);
+}
+function clearAll(){
+  if(!confirm("Fortschritt und Rekord löschen?")) return;
+  done={}; streak=0; best=0; try{localStorage.removeItem("konjTrainerA1");}catch(e){}; gotoVerb(0);
+}
+
+/* ---------- Effekte ---------- */
+function banner(t){ const b=$("banner"); b.textContent=t; b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }
+const cv=$("fx"), cx=cv.getContext("2d"); let parts=[], anim=false;
+function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; }
+addEventListener("resize",size); size();
+function confetti(n,small){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols=["#2f6fed","#1e8a4c","#f0b24a","#e0457b","#8e5cf7","#16b3c4"];
+  const ox=small?innerWidth*0.5:innerWidth*0.5, oy=small?innerHeight*0.45:innerHeight*0.3;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, sp=(small?3:5)+Math.random()*(small?4:9);
+    parts.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(small?2:4),g:.18+Math.random()*.1,
+      w:5+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,
+      c:cols[randInt(cols.length)],life:110+Math.random()*60});
+  }
+  if(!anim){ anim=true; requestAnimationFrame(tick); }
+}
+function tick(){
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+  for(const p of parts){
+    p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.vx*=.992; p.r+=p.vr; p.life--;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=Math.min(1,p.life/40);
+    cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
+  }
+  if(parts.length) requestAnimationFrame(tick); else { anim=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* ---------- Sonderzeichen ---------- */
+let lastField=null;
+document.addEventListener("focusin",e=>{ if(e.target.classList&&e.target.classList.contains("f")) lastField=e.target; });
+"áéíóúñü¿¡".split("").forEach(ch=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=ch; b.title=ch;
+  b.addEventListener("mousedown",e=>e.preventDefault());
+  b.addEventListener("click",()=>{
+    let f=lastField;
+    if(!f||f.disabled||f.readOnly||!document.body.contains(f)){ f=fieldOrder().find(x=>!x.disabled&&!x.readOnly&&!x.value); }
+    if(!f) return;
+    f.focus();
+    const s0=f.selectionStart??f.value.length, e0=f.selectionEnd??f.value.length;
+    f.value=f.value.slice(0,s0)+ch+f.value.slice(e0);
+    f.setSelectionRange(s0+1,s0+1);
+    f.classList.remove("bad","ok");
+  });
+  $("keys").appendChild(b);
+});
+
+/* ---------- Start ---------- */
+$("bCheck").onclick=check; $("bFill").onclick=tipFill; $("bRule").onclick=tipRule; $("bSolve").onclick=showSolution;
+$("bNext").onclick=nextVerb; $("bRandom").onclick=randomVerb; $("bReset").onclick=resetAll; $("bClear").onclick=clearAll;
+$("accent").addEventListener("change",save);
+load(); gotoVerb(cur);
+</script>
+</body>
+</html>
