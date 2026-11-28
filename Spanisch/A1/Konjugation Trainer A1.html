@@ -137,7 +137,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
   </section>
 
   <div class="foot">
-    <label><input type="checkbox" id="accent"> Akzente beim Prüfen ignorieren</label>
+    <span><label><input type="checkbox" id="accent"> Akzente beim Prüfen ignorieren</label><br>
+    <label><input type="checkbox" id="noPron"> Personen nicht selbst eingeben (immer anzeigen)</label></span>
     <span>Rekord: <b id="best">0</b> in Folge · <button id="bClear">Fortschritt löschen</button></span>
   </div>
 </div>
@@ -242,13 +243,13 @@ function load(){
   let ok=false;
   try{
     const s=JSON.parse(localStorage.getItem(STORE)||"{}");
-    best=s.best||0; $("accent").checked=!!s.accent;
+    best=s.best||0; $("accent").checked=!!s.accent; $("noPron").checked=!!s.noPron;
     if(s.order && s.order.length && s.order.every(k=>DATA[k])){ mode=s.mode||"mix"; order=s.order; done=s.done||{}; pos=Math.min(s.pos||0,order.length-1); ok=true; }
   }catch(e){}
   return ok;
 }
 function save(){
-  try{ localStorage.setItem(STORE,JSON.stringify({mode,order,done,pos,best,accent:$("accent").checked})); }catch(e){}
+  try{ localStorage.setItem(STORE,JSON.stringify({mode,order,done,pos,best,accent:$("accent").checked,noPron:$("noPron").checked})); }catch(e){}
 }
 function newRound(m){
   mode=m; done={}; streak=0; finished=false;
@@ -286,14 +287,14 @@ function gotoPos(p){
   const bd=$("badge"); bd.classList.remove("on"); bd.classList.toggle("reg",!v.exc); bd.textContent=v.exc?"Ausnahme":"Regelmässig";
   const r=$("rule"); r.classList.remove("show"); r.innerHTML=RULES[v.rule];
   hidden=new Set();
-  if(pos>=3){ while(hidden.size<3) hidden.add(randInt(6)); }
+  if(pos>=3 && !$("noPron").checked){ while(hidden.size<3) hidden.add(randInt(6)); }
   const g=$("grid"); g.innerHTML=""; inputs=[]; pronInputs=[];
   for(let k=0;k<6;k++){
     if(hidden.has(k)){ const p2=mkInput(true,k); g.appendChild(p2); pronInputs[k]=p2; }
     else{ const d=document.createElement("div"); d.className="pron"; d.textContent=PRON[k]; g.appendChild(d); pronInputs[k]=null; }
     const f=mkInput(false,k); g.appendChild(f); inputs[k]=f;
   }
-  setMsg(pos>=3?"Konjugiere im Presente und ergänze auch die fehlenden Personen.":"Konjugiere im Presente. Mit Enter springst du zum nächsten Feld.","info");
+  setMsg(hidden.size?"Konjugiere im Presente und ergänze auch die fehlenden Personen.":"Konjugiere im Presente. Mit Enter springst du zum nächsten Feld.","info");
   $("bCheck").disabled=false; $("bFill").disabled=false; $("bSolve").disabled=false;
   updateStats(); save();
   const first=pronInputs[0]||inputs[0]; if(first) first.focus({preventScroll:true});
@@ -532,6 +533,15 @@ $("bCheck").onclick=check; $("bFill").onclick=tipFill; $("bRule").onclick=tipRul
 $("bNext").onclick=nextVerb; $("bRandom").onclick=randomVerb; $("bReset").onclick=()=>newRound(mode); $("bClear").onclick=clearAll;
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>newRound(b.dataset.mode));
 $("accent").addEventListener("change",save);
+$("noPron").addEventListener("change",()=>{
+  // laufendes Verb neu aufbauen, bereits getippte Formen bleiben erhalten
+  if(!solved){
+    const keep=inputs.map(f=>f.value);
+    gotoPos(pos);
+    inputs.forEach((f,k)=>{ f.value=keep[k]||""; });
+  }
+  save();
+});
 if(load()) gotoPos(pos); else newRound("mix");
 </script>
 </body>
