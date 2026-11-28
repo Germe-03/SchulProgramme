@@ -46,6 +46,8 @@ h1{font-size:1.25rem;margin:0;color:var(--blue)}
 .badge{display:none;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
 .badge.on{display:inline-block}
 .mean{color:var(--muted);font-style:italic;margin:0 0 12px}
+.hint{display:none;color:var(--amber);font-style:normal;font-weight:600;margin-top:-8px}
+.hint.show{display:block;animation:slide .35s ease}
 .rule{display:none;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
 .rule.show{display:block;animation:slide .35s ease}
 @keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -110,14 +112,15 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
   <section class="card" aria-live="polite">
     <div class="vrow"><h2 class="verb" id="verb"></h2><span class="badge" id="badge">Ausnahme</span></div>
     <p class="mean" id="mean"></p>
+    <p class="mean hint" id="hint"></p>
     <div class="rule" id="rule"></div>
     <div class="grid" id="grid"></div>
     <div class="keys" id="keys" aria-label="Sonderzeichen"></div>
     <div class="msg info" id="msg"></div>
     <div class="btns">
       <button class="b main" id="bCheck">Prüfen</button>
-      <button class="b tip" id="bFill">Tipp: Lücke füllen</button>
-      <button class="b tip" id="bRule">Tipp: Regel zeigen</button>
+      <button class="b tip" id="bFill">Tipp</button>
+      <button class="b tip" id="bRule">Regel zeigen</button>
       <button class="b" id="bSolve">Lösung zeigen</button>
     </div>
     <div class="btns">
@@ -206,10 +209,14 @@ function regForms(inf,type){
   return END[type].map(e=>stem+e);
 }
 const DATA = {};   // inf -> {de, forms, rule, exc}
-EXC.forEach(([inf,de,forms,rule])=>{ DATA[inf]={de,forms,rule,exc:true}; });
+EXC.forEach(([inf,de,forms,rule])=>{
+  // Grammatik-Hinweis in Klammern, z. B. "(o → ue)" oder "(yo: -go)", gehört in den ersten Tipp
+  const m=de.match(/\s*\(([^)]*(?:→|yo:)[^)]*)\)\s*$/);
+  DATA[inf]={de:m?de.slice(0,m.index):de,hint:m?m[1]:"",forms,rule,exc:true};
+});
 Object.keys(REG_SRC).forEach(type=>{
   REG_SRC[type].forEach(([inf,de])=>{
-    DATA[inf]={de:de+(type==="refl"?" (reflexiv)":" (-"+type+")"),forms:regForms(inf,type),rule:type,exc:false};
+    DATA[inf]={de,hint:(type==="refl"?"reflexiv, regelmässig":"regelmässig, -"+type),forms:regForms(inf,type),rule:type,exc:false};
   });
 });
 const EXC_INF = EXC.map(v=>v[0]);
@@ -269,6 +276,7 @@ function gotoPos(p){
   pos=p; helped=false; solved=false; finished=false; checked=false;
   const inf=order[pos], v=cv();
   $("verb").textContent=inf; $("mean").textContent=v.de;
+  const hn=$("hint"); hn.textContent="Hinweis: "+v.hint; hn.classList.remove("show");
   $("badge").classList.toggle("on",v.exc);
   const r=$("rule"); r.classList.remove("show"); r.innerHTML=RULES[v.rule];
   hidden=new Set();
@@ -365,6 +373,12 @@ function flashStreak(){ const p=$("streakPill"); p.classList.remove("pop"); void
 /* ---------- Tipps ---------- */
 function tipFill(){
   if(solved) return;
+  // Erster Tipp: Hinweis zur Verbart, z. B. (o → ue) oder regelmässig, -ar
+  if(cv().hint && !$("hint").classList.contains("show")){
+    $("hint").classList.add("show"); helped=true;
+    setMsg("Hinweis eingeblendet. Noch ein Tipp füllt eine zufällige Lücke. Dieses Verb zählt nicht für die Serie.","info");
+    return;
+  }
   const ia=$("accent").checked, forms=cv().forms, cand=[];
   for(let k=0;k<6;k++){
     const f=inputs[k];
@@ -390,7 +404,7 @@ function showSolution(){
     inputs[k].value=forms[k]; inputs[k].classList.remove("bad","ok"); inputs[k].classList.add("hint");
     if(pronInputs[k]){ pronInputs[k].value=PRON[k]; pronInputs[k].classList.remove("bad","ok"); pronInputs[k].classList.add("hint"); }
   }
-  $("rule").classList.add("show");
+  $("rule").classList.add("show"); if(cv().hint) $("hint").classList.add("show");
   helped=true; solved=true; streak=0; flashStreak();
   const inf=order[pos]; if(!done[inf]) done[inf]="helped";
   lockAll(); $("bSolve").disabled=true;
