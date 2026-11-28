@@ -47,8 +47,8 @@ h1{font-size:1.25rem;margin:0;color:var(--blue)}
 .badge.on{display:inline-block;animation:slide .35s ease}
 .badge.reg{background:var(--green-soft);color:var(--green);border-color:var(--green)}
 .mean{color:var(--muted);font-style:italic;margin:0 0 12px}
-.hint{display:none;color:var(--amber);font-style:normal;font-weight:600;margin-top:-8px}
-.hint.show{display:block;animation:slide .35s ease}
+.vhint{display:none;color:var(--amber);font-style:normal;font-weight:600;margin-top:-8px}
+.vhint.show{display:block;animation:slide .35s ease}
 .rule{display:none;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
 .rule.show{display:block;animation:slide .35s ease}
 @keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -118,7 +118,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
   <section class="card" aria-live="polite">
     <div class="vrow"><h2 class="verb" id="verb"></h2><span class="badge" id="badge">Ausnahme</span></div>
     <p class="mean" id="mean"></p>
-    <p class="mean hint" id="hint"></p>
+    <p class="mean vhint" id="hint"></p>
     <div class="rule" id="rule"></div>
     <div class="grid" id="grid"></div>
     <div class="keys" id="keys" aria-label="Sonderzeichen"></div>
@@ -230,7 +230,7 @@ const EXC_INF = EXC.map(v=>v[0]);
 const REG_INF = Object.keys(DATA).filter(k=>!DATA[k].exc);
 
 const $ = id => document.getElementById(id);
-const STORE = "konjTrainerA1v2";
+const STORE = "konjTrainerA1v3";
 
 /* ---------- Zustand ---------- */
 let mode="mix", order=[], done={}, pos=0;
@@ -253,10 +253,18 @@ function save(){
 }
 function newRound(m){
   mode=m; done={}; streak=0; finished=false;
-  if(m==="exc") order=shuffle(EXC_INF);
-  else if(m==="all") order=shuffle(Object.keys(DATA));
-  else order=shuffle(EXC_INF.concat(shuffle(REG_INF).slice(0,25)));
+  if(m==="exc") order=shuffle(EXC_INF);                              // nur Ausnahmen: nichts zu trennen
+  else if(m==="all") order=spread(shuffle(EXC_INF),shuffle(REG_INF));
+  else order=spread(shuffle(EXC_INF),shuffle(REG_INF).slice(0,25));
   pos=0; save(); gotoPos(0);
+}
+// Ausnahmen so zwischen die regelmässigen Verben setzen, dass nie zwei Ausnahmen direkt aufeinander folgen
+function spread(exc,reg){
+  const gaps=shuffle(Array.from({length:reg.length+1},(_,i)=>i)).slice(0,exc.length);  // Lücke vor reg[i], reg.length = ganz am Ende
+  const at={}; gaps.forEach((g,i)=>{ at[g]=exc[i]; });
+  const out=[];
+  for(let i=0;i<=reg.length;i++){ if(at[i]) out.push(at[i]); if(i<reg.length) out.push(reg[i]); }
+  return out;
 }
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -455,8 +463,9 @@ function nextVerb(){
   setMsg("Runde durch. Starte oben eine neue Runde oder wähle einen anderen Modus.","ok");
 }
 function randomVerb(){
-  const open=order.map((_,i)=>i).filter(i=>i!==pos && !done[order[i]]);
+  let open=order.map((_,i)=>i).filter(i=>i!==pos && !done[order[i]]);
   if(!open.length){ nextVerb(); return; }
+  if(mode!=="exc" && cv().exc){ const reg=open.filter(i=>!DATA[order[i]].exc); if(reg.length) open=reg; }  // nach einer Ausnahme keine zweite
   gotoPos(open[randInt(open.length)]);
 }
 function clearAll(){
