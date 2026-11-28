@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Uhrzeit üben</title>
+<style>
+  body { font: 20px sans-serif; text-align: center; margin: 0; padding: 40px; min-height: 100vh; cursor: pointer; user-select: none }
+  #z { font-size: 90px; margin: 20px; min-height: 320px }
+  #a { font-size: 34px; color: #b30; min-height: 90px }
+  #h { color: #888 }
+</style>
+<body>
+<div id="z"></div>
+<div id="a"></div>
+<p id="h"></p>
+<script>
+const H = ['doce','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once'];
+const M = {5:'cinco',10:'diez',15:'cuarto',20:'veinte',25:'veinticinco',30:'media'};
+let antwort = false, text = '';
+
+function spanisch(h, m) {
+  const k = m > 30 ? (h + 1) % 12 : h % 12;
+  const zeit = (k == 1 ? 'Es la ' : 'Son las ') + H[k] +
+    (m == 0 ? ' en punto' : m <= 30 ? ' y ' + M[m] : ' menos ' + M[60 - m]);
+  return zeit + ' ' + periode(h)[0];
+}
+
+function periode(h) {
+  return h == 12 ? ['del mediodía', 'mittags']
+    : h >= 6 && h < 12 ? ['de la mañana', 'vormittags']
+    : h > 12 && h < 20 ? ['de la tarde', 'nachmittags']
+    : ['de la noche', 'abends / nachts'];
+}
+
+function analog(h, m) {
+  const w = (a, l, d) => `<line x2="${Math.sin(a) * l}" y2="${-Math.cos(a) * l}" stroke="currentColor" stroke-width="${d}" stroke-linecap="round"/>`;
+  let s = '<svg width="260" height="260" viewBox="-100 -100 200 200"><circle r="95" fill="none" stroke="currentColor" stroke-width="3"/>';
+  for (let i = 1; i <= 12; i++)
+    s += `<text x="${Math.sin(i * Math.PI / 6) * 78}" y="${-Math.cos(i * Math.PI / 6) * 78 + 7}" text-anchor="middle" font-size="20" fill="currentColor">${i}</text>`;
+  return s + w((h % 12 + m / 60) * Math.PI / 6, 50, 5) + w(m * Math.PI / 30, 75, 3) + '</svg>';
+}
+
+function neu() {
+  const h = Math.floor(Math.random() * 24), m = 5 * Math.floor(Math.random() * 12);
+  text = spanisch(h, m);
+  if (Math.random() < 0.5) {
+    z.textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  } else {
+    z.innerHTML = analog(h, m) + '<div style="font-size:32px">' + periode(h)[1] + '</div>';
+  }
+  a.textContent = '';
+  h_.textContent = 'Klick oder Leertaste: Lösung';
+}
+
+const z = document.getElementById('z'), a = document.getElementById('a'), h_ = document.getElementById('h');
+
+function weiter() {
+  if (antwort) { neu(); } else { a.textContent = text; h_.textContent = 'Klick oder Leertaste: nächste Uhrzeit'; }
+  antwort = !antwort;
+}
+
+document.body.onclick = weiter;
+document.onkeydown = e => { if (e.code == 'Space' || e.key == 'Enter') { e.preventDefault(); weiter(); } };
+neu();
+</script>

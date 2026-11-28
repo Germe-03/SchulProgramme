@@ -12,15 +12,17 @@ SchulProgramme/
 └── Spanisch/
     └── A1/
         ├── Konjugation Trainer A1.html
-        └── Konjugationsübung mit Lösungen A1.docx
+        ├── Konjugationsübung mit Lösungen A1.docx
+        └── Uhrzeit üben.html
 ```
 
 ## Inhalt
 
 ### Spanisch A1
 
-- **Konjugation Trainer A1.html:** Übungsprogramm für das Presente mit 20 Verben. Tipp-Knöpfe (Lücke füllen, Regel zeigen), Korrektur, Serie «in Folge» mit Animationen und eine Leiste für Sonderzeichen (á, é, ñ, ¿ …).
-- **Konjugationsübung mit Lösungen A1.docx:** Dieselben 20 Verben zum Ausdrucken, 40 Seiten: eine Übungsseite, danach die Lösungsseite, mit kurzer Regel bei jedem neuen Muster.
+- **Konjugation Trainer A1.html:** Übungsprogramm für das Presente mit 100 Verben (25 Ausnahmen, 75 regelmässige). Modi: Mix, nur Ausnahmen, alle 100. Tipps in Stufen (Schild, Hinweis, Lücke füllen mit Vergleich deiner Eingabe), Regel zeigen, Korrektur, Serie «in Folge» mit Animationen, Leertaste für das nächste Verb und eine Leiste für Sonderzeichen (á, é, ñ, ¿ …).
+- **Konjugationsübung mit Lösungen A1.docx:** 20 Verben zum Ausdrucken, 40 Seiten: eine Übungsseite, danach die Lösungsseite, mit kurzer Regel bei jedem neuen Muster.
+- **Uhrzeit üben.html:** Übungsprogramm für die Uhrzeit auf Spanisch.
 
 ## Benutzen
 
