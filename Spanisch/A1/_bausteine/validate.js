@@ -49,6 +49,30 @@ items.forEach((it, i) => {
       else if (Array.isArray(it.a) && it.a[g] && !o.includes(it.a[g][0])) w(`opts[${g}] enthält die Musterlösung "${it.a[g][0]}" nicht`);
     });
   }
+  if (it.ev !== undefined && it.ev !== null) {
+    // Belegstellen: pro Lücke eine Liste von Textausschnitten, die genau einmal im Text stehen, ohne Überschneidung
+    if (!isStr(it.text)) w("ev braucht einen text");
+    else if (!Array.isArray(it.ev) || it.ev.length !== n) w(`ev muss ${n} Einträge haben (Liste pro Lücke)`);
+    else {
+      const used = [];
+      it.ev.forEach((spans, g) => {
+        if (!Array.isArray(spans) || !spans.length || !spans.every(isStr)) { w(`ev[${g}] muss eine nicht leere Liste von Strings sein`); return; }
+        spans.forEach(s => {
+          const at = it.text.indexOf(s);
+          if (at < 0) { w(`ev[${g}] "${s}" steht nicht im Text`); return; }
+          if (it.text.indexOf(s, at + 1) >= 0) w(`ev[${g}] "${s}" steht mehrfach im Text`);
+          if (s.includes("\n")) w(`ev[${g}] darf keinen Zeilenumbruch enthalten`);
+          used.forEach(u => { if (at < u.b && at + s.length > u.a) w(`ev[${g}] "${s}" überschneidet sich mit ev[${u.g}]`); });
+          used.push({ a: at, b: at + s.length, g });
+        });
+      });
+      // Die richtige Antwort darf nicht (fast) wörtlich im Text stehen: sonst genügt Suchen und Abschreiben
+      if (Array.isArray(it.a)) it.a.forEach((alts, g) => {
+        const c = alts && alts[0];
+        if (isStr(c) && c.trim().split(/\s+/).length >= 4 && it.text.toLowerCase().includes(c.toLowerCase())) w(`a[${g}] "${c}" steht wörtlich im Text (bitte umschreiben)`);
+      });
+    }
+  }
   if (!isStr(it.group)) w("group fehlt");
   if (!isStr(it.tag)) w("tag (1. Tipp) fehlt");
   if (!isStr(it.hint)) w("hint (2. Tipp) fehlt");

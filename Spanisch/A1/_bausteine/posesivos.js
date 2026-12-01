@@ -10,11 +10,8 @@ window.TRAINER = {
     { id: "all", label: "Alle", pick: 0 }
   ],
   rules: {
-    pos_sg_pl: "<b>mi, tu:</b> Vor einem einzelnen Nomen stehen mi oder tu, vor mehreren mis oder tus. Beispiel: (yo) mi libro, mis libros.",
-    pos_genero: "<b>nuestro, vuestro:</b> Diese Formen passen sich Zahl und Geschlecht des Nomens an. Beispiel: (nosotros) nuestra casa, nuestros libros.",
-    su: "<b>su:</b> Su steht bei einer einzelnen Sache, sus bei mehreren. Es kann sein, ihr, Ihr oder ihr Plural bedeuten. Beispiel: (ellos) su casa, sus casas.",
-    dem: "<b>este, esta:</b> Dieser Begleiter passt sich Zahl und Geschlecht des Nomens an. Beispiel: este libro, estas camisetas.",
-    esto: "<b>esto:</b> Esto ist neutral und steht ohne Nomen. Beispiel: ¿Qué es esto?"
+    poss: "<b>Besitzwörter:</b> yo: mi, mis · tú: tu, tus · él, ella, usted, ellos: su, sus · nosotros: nuestro, nuestra, nuestros, nuestras · vosotros: vuestro, vuestra, vuestros, vuestras. Bei mi, tu und su zählt nur ein oder mehrere Dinge, bei nuestro und vuestro auch das Geschlecht des Nomens.",
+    dem: "<b>Hinweiswörter:</b> este, esta, estos, estas stehen vor einem Nomen und passen sich Zahl und Geschlecht an (este libro, estas camisetas). Esto steht ohne Nomen und ist neutral (¿Qué es esto?)."
   },
   items: [
     {
@@ -24,7 +21,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: ich",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ hermanos estudian en Madrid.",
@@ -33,7 +30,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrzahl",
       hint: "Der Besitzer spricht über sich selbst.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ habitación tiene una ventana grande.",
@@ -42,7 +39,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Zimmer",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ libros están en la mesa.",
@@ -51,7 +48,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrere Bücher",
       hint: "Der Besitzer spricht über sich selbst.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ padre trabaja en un hospital.",
@@ -60,7 +57,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: du",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ primas viven cerca.",
@@ -69,7 +66,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrzahl",
       hint: "Der Besitzer wird direkt angesprochen.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ chaqueta es azul.",
@@ -78,7 +75,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Kleidungsstück",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ zapatos son nuevos.",
@@ -87,7 +84,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrere Schuhe",
       hint: "Der Besitzer wird direkt angesprochen.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ uniforme está limpio.",
@@ -96,7 +93,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Kleidungsstück",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ cuadernos están en la mochila.",
@@ -105,7 +102,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Der Besitzer wird direkt angesprochen.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ abuelos viven en Valencia.",
@@ -114,7 +111,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen steht im Plural.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ mochila es verde.",
@@ -123,7 +120,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Schulgegenstand",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(él) ___ hermana estudia medicina.",
@@ -132,7 +129,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: er",
       hint: "Es geht um eine einzelne Person aus der Familie.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ella) ___ padres viven en Zaragoza.",
@@ -141,7 +138,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzerin: sie",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(usted) ___ casa es muy bonita.",
@@ -150,7 +147,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Höfliche Anrede",
       hint: "Das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ellos) ___ padre es médico.",
@@ -159,7 +156,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: sie",
       hint: "Die Besitzer sind mehrere Personen; das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ellas) ___ camisetas son blancas.",
@@ -168,7 +165,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzerinnen: sie",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ustedes) ___ habitación está ordenada.",
@@ -177,7 +174,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Höfliche Anrede",
       hint: "Die Besitzer werden mit ustedes angesprochen; das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(él) ___ pantalones son negros.",
@@ -186,7 +183,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ella) ___ colegio está en el centro.",
@@ -195,7 +192,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzerin: sie",
       hint: "Das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ellos) ___ hijas van a clase.",
@@ -204,7 +201,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ustedes) ___ libros están en la mesa.",
@@ -213,7 +210,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ casa tiene un balcón.",
@@ -222,7 +219,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Wohnung",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ hermanos son altos.",
@@ -231,7 +228,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ madre cocina muy bien.",
@@ -240,7 +237,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ cuadernos están en clase.",
@@ -249,7 +246,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ chaquetas son rojas.",
@@ -258,7 +255,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen ist weiblich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ piso es pequeño.",
@@ -267,7 +264,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Wohnung",
       hint: "Das Nomen ist männlich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ habitación es luminosa.",
@@ -276,7 +273,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Wohnung",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ padres trabajan en Madrid.",
@@ -285,7 +282,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ camiseta está en el armario.",
@@ -294,7 +291,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ zapatos están limpios.",
@@ -303,7 +300,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ profesora es simpática.",
@@ -312,7 +309,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schule",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ libros son interesantes.",
@@ -321,7 +318,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "___ libro está aquí, junto a mí.",
@@ -510,7 +507,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Hier fragst du nach etwas, ohne ein Nomen zu nennen.",
-      rule: "esto"
+      rule: "dem"
     },
     {
       q: "No sé qué es ___.",
@@ -519,7 +516,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Der Satz bezieht sich auf eine Sache, deren Name nicht genannt wird.",
-      rule: "esto"
+      rule: "dem"
     },
     {
       q: "¿Puedes mirar ___?",
@@ -528,7 +525,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Nach der Lücke folgt kein Nomen.",
-      rule: "esto"
+      rule: "dem"
     },
     {
       q: "___ es muy fácil.",
@@ -537,7 +534,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Der Begleiter steht hier allein und verweist auf eine Sache.",
-      rule: "esto"
+      rule: "dem"
     }
   ]
 };

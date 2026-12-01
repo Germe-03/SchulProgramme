@@ -68,6 +68,12 @@ input.gap:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srg
 .choice.ok button.sel{background:var(--green);border-color:var(--green)}
 .choice.bad button.sel{background:var(--red);border-color:var(--red)}
 .choice[aria-disabled="true"] button{cursor:default}
+.choice button.right{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px var(--green)}
+.choice.ok button.sel.right,.choice.bad button.right{color:var(--ink)}
+.chip{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;vertical-align:middle;color:var(--ink)}
+mark.ev{color:inherit;border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.ev sup{font-size:.65em;font-weight:800;margin-left:2px}
+.e1{background:hsla(48,100%,50%,.5)}.e2{background:hsla(150,55%,45%,.4)}.e3{background:hsla(210,90%,60%,.4)}.e4{background:hsla(330,80%,60%,.4)}.e5{background:hsla(28,95%,55%,.45)}
 @keyframes okp{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .cmpi{display:inline-block;vertical-align:middle;border:2px solid var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 10px;margin:0 2px;line-height:1.35;font-weight:600;min-width:9ch;animation:slide .35s ease}
@@ -157,6 +163,7 @@ window.TRAINER = {
     { id: "all", label: "Alle", pick: 0 }
   ],
   rules: {
+    alle: "<b>ser:</b> Identität, Herkunft, Beruf und feste Eigenschaften (Mi hermana es médica).<br><b>estar:</b> Befinden und veränderliche Zustände (Hoy estoy cansado) sowie die Lage bestimmter Personen und Dinge (El banco está aquí).<br><b>hay:</b> Existenz, etwas Neues wird eingeführt (En el parque hay un árbol).",
     ser: "<b>ser:</b> Für Identität, Herkunft, Beruf und feste Eigenschaften: Mi hermana es médica.",
     estar: "<b>estar:</b> Für Befinden und veränderliche Zustände: Hoy estoy cansado.",
     estar_ort: "<b>estar – Ort:</b> Für die Lage bestimmter Personen und Dinge: El banco está aquí.",
@@ -165,80 +172,80 @@ window.TRAINER = {
     formen: "<b>Formen:</b> ser: soy, eres, es, somos, sois, son; estar: estoy, estás, está, estamos, estáis, están."
   },
   items: [
-    { q: "El banco ___ al lado del hotel.", a: [["está"]], de: "Die Bank ist neben dem Hotel.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage eines bestimmten Gebäudes.", rule: "estar_ort" },
-    { q: "Yo ___ de España.", a: [["soy"]], de: "Ich komme aus Spanien.", group: "ser", tag: "Herkunft", hint: "Die Person nennt, woher sie kommt.", rule: "ser" },
-    { q: "En la ciudad ___ un museo.", a: [["hay"]], de: "In der Stadt gibt es ein Museum.", group: "hay", tag: "Existenz", hint: "Ein Museum wird zum ersten Mal erwähnt.", rule: "hay_estar" },
-    { q: "Tú ___ cansado después del trabajo.", a: [["estás"]], de: "Du bist nach der Arbeit müde.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt, wie es dir gerade geht.", rule: "estar" },
-    { q: "La capital de España ___ Madrid.", a: [["es"]], de: "Die Hauptstadt von Spanien ist Madrid.", group: "ser", tag: "Identität", hint: "Eine Stadt wird mit ihrem Namen gleichgesetzt.", rule: "ser" },
-    { q: "En esta calle ___ una farmacia.", a: [["hay"]], de: "In dieser Strasse gibt es eine Apotheke.", group: "hay", tag: "Existenz", hint: "Eine Apotheke wird neu genannt.", rule: "hay" },
-    { q: "Nosotros ___ contentos con el resultado.", a: [["estamos"]], de: "Wir sind mit dem Ergebnis zufrieden.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt ein momentanes Gefühl.", rule: "estar" },
-    { q: "Madrid ___ en España.", a: [["está"]], de: "Madrid liegt in Spanien.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Stadt.", rule: "estar_ort" },
-    { q: "Mi madre ___ profesora.", a: [["es"]], de: "Meine Mutter ist Lehrerin.", group: "ser", tag: "Beruf", hint: "Die Aussage nennt den Beruf einer Person.", rule: "ser" },
-    { q: "En el aula ___ veinte sillas.", a: [["hay"]], de: "Im Klassenzimmer gibt es zwanzig Stühle.", group: "hay", tag: "Existenz", hint: "Eine Anzahl von Gegenständen wird genannt.", rule: "hay" },
-    { q: "La puerta ___ abierta ahora.", a: [["está"]], de: "Die Tür ist jetzt offen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt den jetzigen Zustand der Tür.", rule: "estar" },
-    { q: "Vosotras ___ españolas.", a: [["sois"]], de: "Ihr seid Spanierinnen.", group: "ser", tag: "Nationalität", hint: "Die Aussage nennt eure Nationalität.", rule: "ser" },
-    { q: "El museo ___ en el centro.", a: [["está"]], de: "Das Museum liegt im Zentrum.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort des bereits bekannten Museums.", rule: "hay_estar" },
-    { q: "No ___ leche en la nevera.", a: [["hay"]], de: "Es gibt keine Milch im Kühlschrank.", group: "hay", tag: "Existenz", hint: "Die Aussage verneint, dass Milch vorhanden ist.", rule: "hay" },
-    { q: "Él ___ enfermo hoy.", a: [["está"]], de: "Er ist heute krank.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt sein heutiges Befinden.", rule: "estar" },
-    { q: "El chico ___ alto.", a: [["es"]], de: "Der Junge ist gross.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine Eigenschaft des Jungen.", rule: "ser" },
-    { q: "Las llaves ___ en la mochila.", a: [["están"]], de: "Die Schlüssel sind im Rucksack.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort der bestimmten Schlüssel.", rule: "estar_ort" },
-    { q: "En el parque ___ muchos niños.", a: [["hay"]], de: "Im Park gibt es viele Kinder.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, was sich im Park befindet.", rule: "hay" },
-    { q: "Ella ___ Ana.", a: [["es"]], de: "Sie heisst Ana.", group: "ser", tag: "Name", hint: "Die Person wird mit ihrem Namen vorgestellt.", rule: "ser" },
-    { q: "El café ___ frío ahora.", a: [["está"]], de: "Der Kaffee ist jetzt kalt.", group: "estar", tag: "Zustand", hint: "Die Temperatur des Kaffees hat sich verändert.", rule: "estar" },
-    { q: "El perro ___ debajo de la silla.", a: [["está"]], de: "Der Hund ist unter dem Stuhl.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort eines bestimmten Tiers.", rule: "estar_ort" },
-    { q: "En la mesa ___ una botella de agua.", a: [["hay"]], de: "Auf dem Tisch gibt es eine Wasserflasche.", group: "hay", tag: "Existenz", hint: "Eine Wasserflasche wird neu eingeführt.", rule: "hay" },
-    { q: "Ellos ___ hermanos.", a: [["son"]], de: "Sie sind Brüder.", group: "ser", tag: "Familie", hint: "Die Aussage nennt ihre Verwandtschaft.", rule: "ser" },
-    { q: "Ana ___ soltera.", a: [["está"]], de: "Ana ist ledig.", group: "estar", tag: "Familienstand", hint: "Die Aussage nennt ihren aktuellen Familienstand.", rule: "estar" },
-    { q: "La estación ___ cerca del centro.", a: [["está"]], de: "Der Bahnhof liegt in der Nähe des Zentrums.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage eines bestimmten Gebäudes.", rule: "estar_ort" },
-    { q: "En mi barrio ___ dos supermercados.", a: [["hay"]], de: "In meinem Quartier gibt es zwei Supermärkte.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine Anzahl von Geschäften.", rule: "hay" },
-    { q: "Hoy ___ lunes.", a: [["es"]], de: "Heute ist Montag.", group: "ser", tag: "Datum", hint: "Der Wochentag wird genannt.", rule: "ser" },
-    { q: "Vosotras ___ listas para salir.", a: [["estáis"]], de: "Ihr seid bereit, loszugehen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt eure momentane Bereitschaft.", rule: "estar" },
-    { q: "El libro ___ sobre la mesa.", a: [["está"]], de: "Das Buch liegt auf dem Tisch.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort eines bestimmten Buches.", rule: "estar_ort" },
-    { q: "En la plaza ___ una fuente.", a: [["hay"]], de: "Auf dem Platz gibt es einen Brunnen.", group: "hay", tag: "Existenz", hint: "Ein Brunnen wird neu erwähnt.", rule: "hay" },
-    { q: "La casa ___ grande.", a: [["es"]], de: "Das Haus ist gross.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine feste Eigenschaft des Hauses.", rule: "ser" },
+    { q: "El banco ___ al lado del hotel.", a: [["está"]], de: "Die Bank ist neben dem Hotel.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage eines bestimmten Gebäudes.", rule: "alle" },
+    { q: "Yo ___ de España.", a: [["soy"]], de: "Ich komme aus Spanien.", group: "ser", tag: "Herkunft", hint: "Die Person nennt, woher sie kommt.", rule: "alle" },
+    { q: "En la ciudad ___ un museo.", a: [["hay"]], de: "In der Stadt gibt es ein Museum.", group: "hay", tag: "Existenz", hint: "Ein Museum wird zum ersten Mal erwähnt.", rule: "alle" },
+    { q: "Tú ___ cansado después del trabajo.", a: [["estás"]], de: "Du bist nach der Arbeit müde.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt, wie es dir gerade geht.", rule: "alle" },
+    { q: "La capital de España ___ Madrid.", a: [["es"]], de: "Die Hauptstadt von Spanien ist Madrid.", group: "ser", tag: "Identität", hint: "Eine Stadt wird mit ihrem Namen gleichgesetzt.", rule: "alle" },
+    { q: "En esta calle ___ una farmacia.", a: [["hay"]], de: "In dieser Strasse gibt es eine Apotheke.", group: "hay", tag: "Existenz", hint: "Eine Apotheke wird neu genannt.", rule: "alle" },
+    { q: "Nosotros ___ contentos con el resultado.", a: [["estamos"]], de: "Wir sind mit dem Ergebnis zufrieden.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt ein momentanes Gefühl.", rule: "alle" },
+    { q: "Madrid ___ en España.", a: [["está"]], de: "Madrid liegt in Spanien.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Stadt.", rule: "alle" },
+    { q: "Mi madre ___ profesora.", a: [["es"]], de: "Meine Mutter ist Lehrerin.", group: "ser", tag: "Beruf", hint: "Die Aussage nennt den Beruf einer Person.", rule: "alle" },
+    { q: "En el aula ___ veinte sillas.", a: [["hay"]], de: "Im Klassenzimmer gibt es zwanzig Stühle.", group: "hay", tag: "Existenz", hint: "Eine Anzahl von Gegenständen wird genannt.", rule: "alle" },
+    { q: "La puerta ___ abierta ahora.", a: [["está"]], de: "Die Tür ist jetzt offen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt den jetzigen Zustand der Tür.", rule: "alle" },
+    { q: "Vosotras ___ españolas.", a: [["sois"]], de: "Ihr seid Spanierinnen.", group: "ser", tag: "Nationalität", hint: "Die Aussage nennt eure Nationalität.", rule: "alle" },
+    { q: "El museo ___ en el centro.", a: [["está"]], de: "Das Museum liegt im Zentrum.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort des bereits bekannten Museums.", rule: "alle" },
+    { q: "No ___ leche en la nevera.", a: [["hay"]], de: "Es gibt keine Milch im Kühlschrank.", group: "hay", tag: "Existenz", hint: "Die Aussage verneint, dass Milch vorhanden ist.", rule: "alle" },
+    { q: "Él ___ enfermo hoy.", a: [["está"]], de: "Er ist heute krank.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt sein heutiges Befinden.", rule: "alle" },
+    { q: "El chico ___ alto.", a: [["es"]], de: "Der Junge ist gross.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine Eigenschaft des Jungen.", rule: "alle" },
+    { q: "Las llaves ___ en la mochila.", a: [["están"]], de: "Die Schlüssel sind im Rucksack.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort der bestimmten Schlüssel.", rule: "alle" },
+    { q: "En el parque ___ muchos niños.", a: [["hay"]], de: "Im Park gibt es viele Kinder.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, was sich im Park befindet.", rule: "alle" },
+    { q: "Ella ___ Ana.", a: [["es"]], de: "Sie heisst Ana.", group: "ser", tag: "Name", hint: "Die Person wird mit ihrem Namen vorgestellt.", rule: "alle" },
+    { q: "El café ___ frío ahora.", a: [["está"]], de: "Der Kaffee ist jetzt kalt.", group: "estar", tag: "Zustand", hint: "Die Temperatur des Kaffees hat sich verändert.", rule: "alle" },
+    { q: "El perro ___ debajo de la silla.", a: [["está"]], de: "Der Hund ist unter dem Stuhl.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort eines bestimmten Tiers.", rule: "alle" },
+    { q: "En la mesa ___ una botella de agua.", a: [["hay"]], de: "Auf dem Tisch gibt es eine Wasserflasche.", group: "hay", tag: "Existenz", hint: "Eine Wasserflasche wird neu eingeführt.", rule: "alle" },
+    { q: "Ellos ___ hermanos.", a: [["son"]], de: "Sie sind Brüder.", group: "ser", tag: "Familie", hint: "Die Aussage nennt ihre Verwandtschaft.", rule: "alle" },
+    { q: "Ana ___ soltera.", a: [["está"]], de: "Ana ist ledig.", group: "estar", tag: "Familienstand", hint: "Die Aussage nennt ihren aktuellen Familienstand.", rule: "alle" },
+    { q: "La estación ___ cerca del centro.", a: [["está"]], de: "Der Bahnhof liegt in der Nähe des Zentrums.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage eines bestimmten Gebäudes.", rule: "alle" },
+    { q: "En mi barrio ___ dos supermercados.", a: [["hay"]], de: "In meinem Quartier gibt es zwei Supermärkte.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine Anzahl von Geschäften.", rule: "alle" },
+    { q: "Hoy ___ lunes.", a: [["es"]], de: "Heute ist Montag.", group: "ser", tag: "Datum", hint: "Der Wochentag wird genannt.", rule: "alle" },
+    { q: "Vosotras ___ listas para salir.", a: [["estáis"]], de: "Ihr seid bereit, loszugehen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt eure momentane Bereitschaft.", rule: "alle" },
+    { q: "El libro ___ sobre la mesa.", a: [["está"]], de: "Das Buch liegt auf dem Tisch.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort eines bestimmten Buches.", rule: "alle" },
+    { q: "En la plaza ___ una fuente.", a: [["hay"]], de: "Auf dem Platz gibt es einen Brunnen.", group: "hay", tag: "Existenz", hint: "Ein Brunnen wird neu erwähnt.", rule: "alle" },
+    { q: "La casa ___ grande.", a: [["es"]], de: "Das Haus ist gross.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine feste Eigenschaft des Hauses.", rule: "alle" },
     { q: "Yo ___ bien, gracias.", a: [["estoy"]], de: "Mir geht es gut, danke.", group: "estar", tag: "Befinden", hint: "Die Person antwortet auf die Frage nach ihrem Befinden.", rule: "formen" },
-    { q: "La farmacia ___ enfrente del banco.", a: [["está"]], de: "Die Apotheke liegt gegenüber der Bank.", group: "estar_ort", tag: "Ort", hint: "Die Lage einer bestimmten Apotheke wird beschrieben.", rule: "estar_ort" },
-    { q: "En la nevera ___ mucha fruta.", a: [["hay"]], de: "Im Kühlschrank gibt es viel Obst.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine grosse Menge.", rule: "hay" },
+    { q: "La farmacia ___ enfrente del banco.", a: [["está"]], de: "Die Apotheke liegt gegenüber der Bank.", group: "estar_ort", tag: "Ort", hint: "Die Lage einer bestimmten Apotheke wird beschrieben.", rule: "alle" },
+    { q: "En la nevera ___ mucha fruta.", a: [["hay"]], de: "Im Kühlschrank gibt es viel Obst.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine grosse Menge.", rule: "alle" },
     { q: "Tú ___ mi hermano.", a: [["eres"]], de: "Du bist mein Bruder.", group: "ser", tag: "Familie", hint: "Die Aussage nennt die Beziehung zwischen zwei Personen.", rule: "formen" },
-    { q: "El cielo ___ nublado.", a: [["está"]], de: "Der Himmel ist bewölkt.", group: "estar", tag: "Wetter", hint: "Die Aussage beschreibt das Wetter im Moment.", rule: "estar" },
-    { q: "Barcelona ___ junto al mar.", a: [["está"]], de: "Barcelona liegt am Meer.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Stadt.", rule: "estar_ort" },
-    { q: "En el jardín ___ tres árboles.", a: [["hay"]], de: "Im Garten gibt es drei Bäume.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine Anzahl von Bäumen.", rule: "hay" },
-    { q: "El café ___ barato.", a: [["es"]], de: "Der Kaffee ist günstig.", group: "ser", tag: "Preis", hint: "Die Aussage bewertet den Preis des Kaffees.", rule: "ser" },
-    { q: "Ellos ___ nerviosos antes del examen.", a: [["están"]], de: "Sie sind vor der Prüfung nervös.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt ein Gefühl vor einer Prüfung.", rule: "estar" },
-    { q: "Mis padres ___ en casa.", a: [["están"]], de: "Meine Eltern sind zu Hause.", group: "estar_ort", tag: "Ort", hint: "Der Aufenthaltsort bestimmter Personen wird genannt.", rule: "estar_ort" },
-    { q: "En la cocina ___ un gato.", a: [["hay"]], de: "In der Küche gibt es eine Katze.", group: "hay", tag: "Existenz", hint: "Ein Tier wird in diesem Raum neu erwähnt.", rule: "hay" },
-    { q: "Este libro ___ interesante.", a: [["es"]], de: "Dieses Buch ist interessant.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine Eigenschaft des Buches.", rule: "ser" },
-    { q: "Nosotros ___ cansados después del viaje.", a: [["estamos"]], de: "Wir sind nach der Reise müde.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt, wie es euch nach der Reise geht.", rule: "estar" },
-    { q: "La escuela ___ en esta calle.", a: [["está"]], de: "Die Schule liegt in dieser Strasse.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Schule.", rule: "estar_ort" },
-    { q: "En la estación ___ muchos viajeros.", a: [["hay"]], de: "Am Bahnhof gibt es viele Reisende.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, wer sich am Bahnhof befindet.", rule: "hay" },
-    { q: "La mesa ___ roja.", a: [["es"]], de: "Der Tisch ist rot.", group: "ser", tag: "Farbe", hint: "Die Aussage beschreibt die Farbe des Tisches.", rule: "ser" },
-    { q: "La ventana ___ cerrada.", a: [["está"]], de: "Das Fenster ist geschlossen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt den momentanen Zustand des Fensters.", rule: "estar" },
-    { q: "Los niños ___ en el parque.", a: [["están"]], de: "Die Kinder sind im Park.", group: "estar_ort", tag: "Ort", hint: "Der Aufenthaltsort der bestimmten Kinder wird genannt.", rule: "estar_ort" },
-    { q: "En el centro ___ una parada de autobús.", a: [["hay"]], de: "Im Zentrum gibt es eine Bushaltestelle.", group: "hay", tag: "Existenz", hint: "Eine Bushaltestelle wird neu erwähnt.", rule: "hay_estar" },
-    { q: "Mi cumpleaños ___ en mayo.", a: [["es"]], de: "Mein Geburtstag ist im Mai.", group: "ser", tag: "Datum", hint: "Der Monat eines besonderen Tages wird genannt.", rule: "ser" },
-    { q: "Él ___ casado.", a: [["está"]], de: "Er ist verheiratet.", group: "estar", tag: "Familienstand", hint: "Die Aussage nennt seinen aktuellen Familienstand.", rule: "estar" },
-    { q: "El autobús ___ en la parada.", a: [["está"]], de: "Der Bus ist an der Haltestelle.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort des bestimmten Busses.", rule: "estar_ort" },
-    { q: "En mi pueblo ___ una escuela pequeña.", a: [["hay"]], de: "In meinem Dorf gibt es eine kleine Schule.", group: "hay", tag: "Existenz", hint: "Eine Schule wird als vorhanden eingeführt.", rule: "hay_estar" },
-    { q: "¿Quién ___ ese chico?", a: [["es"]], de: "Wer ist dieser Junge?", group: "ser", tag: "Identität", hint: "Die Frage will wissen, wer eine Person ist.", rule: "ser" },
-    { q: "Tú ___ enfermo y necesitas descansar.", a: [["estás"]], de: "Du bist krank und brauchst Ruhe.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt deinen Gesundheitszustand.", rule: "estar" },
-    { q: "La biblioteca ___ detrás del ayuntamiento.", a: [["está"]], de: "Die Bibliothek liegt hinter dem Rathaus.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Bibliothek.", rule: "estar_ort" },
-    { q: "En la caja ___ cinco lápices.", a: [["hay"]], de: "In der Schachtel gibt es fünf Bleistifte.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, wie viele Bleistifte vorhanden sind.", rule: "hay" },
+    { q: "El cielo ___ nublado.", a: [["está"]], de: "Der Himmel ist bewölkt.", group: "estar", tag: "Wetter", hint: "Die Aussage beschreibt das Wetter im Moment.", rule: "alle" },
+    { q: "Barcelona ___ junto al mar.", a: [["está"]], de: "Barcelona liegt am Meer.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Stadt.", rule: "alle" },
+    { q: "En el jardín ___ tres árboles.", a: [["hay"]], de: "Im Garten gibt es drei Bäume.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine Anzahl von Bäumen.", rule: "alle" },
+    { q: "El café ___ barato.", a: [["es"]], de: "Der Kaffee ist günstig.", group: "ser", tag: "Preis", hint: "Die Aussage bewertet den Preis des Kaffees.", rule: "alle" },
+    { q: "Ellos ___ nerviosos antes del examen.", a: [["están"]], de: "Sie sind vor der Prüfung nervös.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt ein Gefühl vor einer Prüfung.", rule: "alle" },
+    { q: "Mis padres ___ en casa.", a: [["están"]], de: "Meine Eltern sind zu Hause.", group: "estar_ort", tag: "Ort", hint: "Der Aufenthaltsort bestimmter Personen wird genannt.", rule: "alle" },
+    { q: "En la cocina ___ un gato.", a: [["hay"]], de: "In der Küche gibt es eine Katze.", group: "hay", tag: "Existenz", hint: "Ein Tier wird in diesem Raum neu erwähnt.", rule: "alle" },
+    { q: "Este libro ___ interesante.", a: [["es"]], de: "Dieses Buch ist interessant.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine Eigenschaft des Buches.", rule: "alle" },
+    { q: "Nosotros ___ cansados después del viaje.", a: [["estamos"]], de: "Wir sind nach der Reise müde.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt, wie es euch nach der Reise geht.", rule: "alle" },
+    { q: "La escuela ___ en esta calle.", a: [["está"]], de: "Die Schule liegt in dieser Strasse.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Schule.", rule: "alle" },
+    { q: "En la estación ___ muchos viajeros.", a: [["hay"]], de: "Am Bahnhof gibt es viele Reisende.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, wer sich am Bahnhof befindet.", rule: "alle" },
+    { q: "La mesa ___ roja.", a: [["es"]], de: "Der Tisch ist rot.", group: "ser", tag: "Farbe", hint: "Die Aussage beschreibt die Farbe des Tisches.", rule: "alle" },
+    { q: "La ventana ___ cerrada.", a: [["está"]], de: "Das Fenster ist geschlossen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt den momentanen Zustand des Fensters.", rule: "alle" },
+    { q: "Los niños ___ en el parque.", a: [["están"]], de: "Die Kinder sind im Park.", group: "estar_ort", tag: "Ort", hint: "Der Aufenthaltsort der bestimmten Kinder wird genannt.", rule: "alle" },
+    { q: "En el centro ___ una parada de autobús.", a: [["hay"]], de: "Im Zentrum gibt es eine Bushaltestelle.", group: "hay", tag: "Existenz", hint: "Eine Bushaltestelle wird neu erwähnt.", rule: "alle" },
+    { q: "Mi cumpleaños ___ en mayo.", a: [["es"]], de: "Mein Geburtstag ist im Mai.", group: "ser", tag: "Datum", hint: "Der Monat eines besonderen Tages wird genannt.", rule: "alle" },
+    { q: "Él ___ casado.", a: [["está"]], de: "Er ist verheiratet.", group: "estar", tag: "Familienstand", hint: "Die Aussage nennt seinen aktuellen Familienstand.", rule: "alle" },
+    { q: "El autobús ___ en la parada.", a: [["está"]], de: "Der Bus ist an der Haltestelle.", group: "estar_ort", tag: "Ort", hint: "Es geht um den Ort des bestimmten Busses.", rule: "alle" },
+    { q: "En mi pueblo ___ una escuela pequeña.", a: [["hay"]], de: "In meinem Dorf gibt es eine kleine Schule.", group: "hay", tag: "Existenz", hint: "Eine Schule wird als vorhanden eingeführt.", rule: "alle" },
+    { q: "¿Quién ___ ese chico?", a: [["es"]], de: "Wer ist dieser Junge?", group: "ser", tag: "Identität", hint: "Die Frage will wissen, wer eine Person ist.", rule: "alle" },
+    { q: "Tú ___ enfermo y necesitas descansar.", a: [["estás"]], de: "Du bist krank und brauchst Ruhe.", group: "estar", tag: "Befinden", hint: "Die Aussage beschreibt deinen Gesundheitszustand.", rule: "alle" },
+    { q: "La biblioteca ___ detrás del ayuntamiento.", a: [["está"]], de: "Die Bibliothek liegt hinter dem Rathaus.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage einer bestimmten Bibliothek.", rule: "alle" },
+    { q: "En la caja ___ cinco lápices.", a: [["hay"]], de: "In der Schachtel gibt es fünf Bleistifte.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, wie viele Bleistifte vorhanden sind.", rule: "alle" },
     { q: "¿Vosotros ___ españoles?", a: [["sois"]], de: "Seid ihr Spanier?", group: "ser", tag: "Nationalität", hint: "Die Frage erkundigt sich nach eurer Nationalität.", rule: "formen" },
-    { q: "La reunión ___ a las seis.", a: [["es"]], de: "Die Sitzung ist um sechs Uhr.", group: "ser", tag: "Uhrzeit", hint: "Die Uhrzeit eines geplanten Ereignisses wird genannt.", rule: "ser" },
-    { q: "Las ventanas ___ abiertas.", a: [["están"]], de: "Die Fenster sind offen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt den Zustand der Fenster.", rule: "estar" },
-    { q: "El profesor ___ amable.", a: [["es"]], de: "Der Lehrer ist freundlich.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine persönliche Eigenschaft.", rule: "ser" },
-    { q: "Ahora ___ las tres.", a: [["son"]], de: "Jetzt ist es drei Uhr.", group: "ser", tag: "Uhrzeit", hint: "Die aktuelle Uhrzeit wird genannt.", rule: "ser" },
+    { q: "La reunión ___ a las seis.", a: [["es"]], de: "Die Sitzung ist um sechs Uhr.", group: "ser", tag: "Uhrzeit", hint: "Die Uhrzeit eines geplanten Ereignisses wird genannt.", rule: "alle" },
+    { q: "Las ventanas ___ abiertas.", a: [["están"]], de: "Die Fenster sind offen.", group: "estar", tag: "Zustand", hint: "Die Aussage beschreibt den Zustand der Fenster.", rule: "alle" },
+    { q: "El profesor ___ amable.", a: [["es"]], de: "Der Lehrer ist freundlich.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine persönliche Eigenschaft.", rule: "alle" },
+    { q: "Ahora ___ las tres.", a: [["son"]], de: "Jetzt ist es drei Uhr.", group: "ser", tag: "Uhrzeit", hint: "Die aktuelle Uhrzeit wird genannt.", rule: "alle" },
     { q: "Nosotros ___ estudiantes de español.", a: [["somos"]], de: "Wir sind Spanischstudierende.", group: "ser", tag: "Beruf", hint: "Die Aussage nennt, was wir sind.", rule: "formen" },
-    { q: "Los zapatos ___ veinte euros.", a: [["son"]], de: "Die Schuhe kosten zwanzig Euro.", group: "ser", tag: "Preis", hint: "Der Preis eines Gegenstands wird genannt.", rule: "ser" },
-    { q: "El precio del pan ___ dos euros.", a: [["es"]], de: "Der Preis des Brotes beträgt zwei Euro.", group: "ser", tag: "Preis", hint: "Die Aussage nennt den Preis eines Lebensmittels.", rule: "ser" },
-    { q: "Mi abuelo ___ de Sevilla.", a: [["es"]], de: "Mein Grossvater stammt aus Sevilla.", group: "ser", tag: "Herkunft", hint: "Die Herkunft eines Familienmitglieds wird genannt.", rule: "ser" },
-    { q: "Yo ___ estudiante.", a: [["soy"]], de: "Ich bin Student.", group: "ser", tag: "Beruf", hint: "Die Person nennt, was sie ist.", rule: "ser" },
-    { q: "El reloj ___ nuevo.", a: [["es"]], de: "Die Uhr ist neu.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine Eigenschaft des Gegenstands.", rule: "ser" },
-    { q: "El nombre de la calle ___ Calle Mayor.", a: [["es"]], de: "Der Name der Strasse ist Calle Mayor.", group: "ser", tag: "Name", hint: "Die Aussage nennt die Bezeichnung einer Strasse.", rule: "ser" },
-    { q: "En el hotel ___ muchas habitaciones.", a: [["hay"]], de: "Im Hotel gibt es viele Zimmer.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine grosse Anzahl von Räumen.", rule: "hay" },
-    { q: "No ___ ningún banco en esta calle.", a: [["hay"]], de: "In dieser Strasse gibt es keine Bank.", group: "hay", tag: "Existenz", hint: "Die Aussage verneint, dass sich dort eine Bank befindet.", rule: "hay" },
-    { q: "En la mesa ___ un vaso y dos platos.", a: [["hay"]], de: "Auf dem Tisch gibt es ein Glas und zwei Teller.", group: "hay", tag: "Existenz", hint: "Die Aussage führt mehrere Gegenstände ein.", rule: "hay" },
-    { q: "En el barrio ___ muchas tiendas pequeñas.", a: [["hay"]], de: "Im Quartier gibt es viele kleine Geschäfte.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, was in diesem Quartier vorhanden ist.", rule: "hay" }
+    { q: "Los zapatos ___ veinte euros.", a: [["son"]], de: "Die Schuhe kosten zwanzig Euro.", group: "ser", tag: "Preis", hint: "Der Preis eines Gegenstands wird genannt.", rule: "alle" },
+    { q: "El precio del pan ___ dos euros.", a: [["es"]], de: "Der Preis des Brotes beträgt zwei Euro.", group: "ser", tag: "Preis", hint: "Die Aussage nennt den Preis eines Lebensmittels.", rule: "alle" },
+    { q: "Mi abuelo ___ de Sevilla.", a: [["es"]], de: "Mein Grossvater stammt aus Sevilla.", group: "ser", tag: "Herkunft", hint: "Die Herkunft eines Familienmitglieds wird genannt.", rule: "alle" },
+    { q: "Yo ___ estudiante.", a: [["soy"]], de: "Ich bin Student.", group: "ser", tag: "Beruf", hint: "Die Person nennt, was sie ist.", rule: "alle" },
+    { q: "El reloj ___ nuevo.", a: [["es"]], de: "Die Uhr ist neu.", group: "ser", tag: "Eigenschaft", hint: "Die Aussage beschreibt eine Eigenschaft des Gegenstands.", rule: "alle" },
+    { q: "El nombre de la calle ___ Calle Mayor.", a: [["es"]], de: "Der Name der Strasse ist Calle Mayor.", group: "ser", tag: "Name", hint: "Die Aussage nennt die Bezeichnung einer Strasse.", rule: "alle" },
+    { q: "En el hotel ___ muchas habitaciones.", a: [["hay"]], de: "Im Hotel gibt es viele Zimmer.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt eine grosse Anzahl von Räumen.", rule: "alle" },
+    { q: "No ___ ningún banco en esta calle.", a: [["hay"]], de: "In dieser Strasse gibt es keine Bank.", group: "hay", tag: "Existenz", hint: "Die Aussage verneint, dass sich dort eine Bank befindet.", rule: "alle" },
+    { q: "En la mesa ___ un vaso y dos platos.", a: [["hay"]], de: "Auf dem Tisch gibt es ein Glas und zwei Teller.", group: "hay", tag: "Existenz", hint: "Die Aussage führt mehrere Gegenstände ein.", rule: "alle" },
+    { q: "En el barrio ___ muchas tiendas pequeñas.", a: [["hay"]], de: "Im Quartier gibt es viele kleine Geschäfte.", group: "hay", tag: "Existenz", hint: "Die Aussage nennt, was in diesem Quartier vorhanden ist.", rule: "alle" }
   ]
 };
 
@@ -317,7 +324,8 @@ function buildTask(it){
 }
 function makeGap(it, gi){
   const ans = it.a[gi];
-  const opts = it.opts && it.opts[gi];
+  let opts = it.opts && it.opts[gi];
+  if(opts && it.ev && opts.length>2) opts = shuffle(opts);   // Lesetexte: Reihenfolge der Antworten jedes Mal neu mischen
   if(opts){
     const box=document.createElement("span"); box.className="choice gap"; box.setAttribute("role","group");
     let value="";
@@ -346,6 +354,35 @@ function makeGap(it, gi){
   gaps.push(g); return e;
 }
 
+/* Text anzeigen; mit marked=true werden die Belegstellen (ev) pro Frage farbig und nummeriert markiert */
+function passageHTML(it, marked){
+  const t=it.text, rs=[];
+  if(marked) (it.ev||[]).forEach((spans,gi)=>(spans||[]).forEach(s=>{ const i=t.indexOf(s); if(i>=0) rs.push({a:i,b:i+s.length,q:gi+1}); }));
+  rs.sort((x,y)=>x.a-y.a);
+  let out="", p=0;
+  rs.forEach(r=>{
+    if(r.a<p) return;
+    out+=esc(t.slice(p,r.a))+'<mark class="ev e'+((r.q-1)%5+1)+'">'+esc(t.slice(r.a,r.b))+'<sup>'+r.q+'</sup></mark>';
+    p=r.b;
+  });
+  out+=esc(t.slice(p));
+  return out.split("\n").filter(x=>x.trim()).map(x=>"<p>"+x+"</p>").join("");
+}
+/* Nach dem Prüfen (Lesetexte): richtige Antwort grün zeigen, Belegstellen im Text markieren, bei jeder Frage, auch bei richtigen */
+function review(){
+  const it=item(); if(!it.ev) return;
+  gaps.forEach((g,gi)=>{
+    if(g.kind!=="choice") return;
+    [...g.el.children].forEach(b=>b.classList.toggle("right", g.ans.includes(b.textContent)));
+    const nx=g.el.nextElementSibling;
+    if(!(nx && nx.classList.contains("chip"))){
+      const c=document.createElement("span"); c.className="chip e"+(gi%5+1); c.textContent="Textstelle "+(gi+1); g.el.after(c);
+    }
+  });
+  const ps=$("passage"); ps.innerHTML=passageHTML(it,true);
+  ps.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+
 function gotoPos(p){
   pos=p; helped=false; solved=false; checked=false; tipLevel=0;
   const it=item();
@@ -354,7 +391,7 @@ function gotoPos(p){
   hn.innerHTML="Hinweis: "+esc(it.hint)+(it.de?'<span class="de">'+esc(it.de)+'</span>':"");
   const r=$("rule"); r.classList.remove("show"); r.innerHTML=T.rules[it.rule]||"";
   const ps=$("passage");
-  if(it.text){ ps.hidden=false; ps.innerHTML=it.text.split(/\n+/).map(t=>"<p>"+esc(t)+"</p>").join(""); }
+  if(it.text){ ps.hidden=false; ps.innerHTML=passageHTML(it,false); }
   else { ps.hidden=true; ps.innerHTML=""; }
   buildTask(it);
   setMsg(gaps.some(g=>g.kind==="input") ? "Mit Enter springst du zur nächsten Lücke, im letzten Feld wird geprüft." : "Wähle bei jeder Frage eine Antwort und klick auf Prüfen.","info");
@@ -391,6 +428,14 @@ function check(){
   });
   if(allOk){ win(); return; }
   if(streak>0){ streak=0; flashStreak(); }
+  if(item().ev){   // Lesetext: Aufgabe ist beendet, Lösung und Belegstellen werden gezeigt
+    solved=true; checked=true;
+    const key=String(order[pos]); if(!done[key]) done[key]="helped";
+    lockAll(); review(); updateStats(); save();
+    const left=order.filter(i=>!done[String(i)]).length;
+    setMsg("Grün umrandet = richtige Antwort, rot = deine falsche Wahl. Im Text sind die passenden Stellen mit der Nummer der Frage markiert."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
+    return;
+  }
   checked=true; updateStats();
   setMsg("Rote Lücken sind falsch, die Serie startet neu. Leertaste = nächste Aufgabe. Zum Verbessern in die rote Lücke klicken oder Enter drücken.","bad");
   if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
@@ -401,9 +446,9 @@ function win(){
   if(!helped){ streak++; done[key]="ok"; if(streak>best) best=streak; }
   else if(!done[key]) done[key]="helped";
   gaps.forEach(g=>{ if(!g.el.classList.contains("hint")) g.el.classList.add("ok"); });
-  lockAll();
+  lockAll(); review();
   const left=order.filter(i=>!done[String(i)]).length;
-  setMsg((helped?"Geschafft, aber mit Hilfe. Zählt für die Serie nicht.":"Richtig! "+streak+" in Folge.")+(left?" Leertaste = nächste Aufgabe.":""),"ok");
+  setMsg((helped?"Geschafft, aber mit Hilfe. Zählt für die Serie nicht.":"Richtig! "+streak+" in Folge.")+(item().ev?" Die Textstellen sind markiert: Hast du sie gefunden oder geraten?":"")+(left?" Leertaste = nächste Aufgabe.":""),"ok");
   updateStats(); save(); flashStreak();
   if(!helped) celebrate(streak);
   if(!left) setTimeout(()=>{ banner("Runde geschafft!"); confetti(260); setMsg("Runde geschafft! Starte oben eine neue Runde oder wähle einen anderen Modus.","ok"); },900);
@@ -446,7 +491,7 @@ function showSolution(){
   $("badge").classList.add("on"); $("hint").classList.add("show"); $("rule").classList.add("show");
   helped=true; solved=true; streak=0; flashStreak();
   const key=String(order[pos]); if(!done[key]) done[key]="helped";
-  lockAll(); $("bSolve").disabled=true;
+  lockAll(); review(); $("bSolve").disabled=true;
   const left=order.filter(i=>!done[String(i)]).length;
   setMsg("Lösung angezeigt. Die Serie startet neu."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
   updateStats(); save();

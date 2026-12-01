@@ -68,6 +68,12 @@ input.gap:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srg
 .choice.ok button.sel{background:var(--green);border-color:var(--green)}
 .choice.bad button.sel{background:var(--red);border-color:var(--red)}
 .choice[aria-disabled="true"] button{cursor:default}
+.choice button.right{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px var(--green)}
+.choice.ok button.sel.right,.choice.bad button.right{color:var(--ink)}
+.chip{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;vertical-align:middle;color:var(--ink)}
+mark.ev{color:inherit;border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.ev sup{font-size:.65em;font-weight:800;margin-left:2px}
+.e1{background:hsla(48,100%,50%,.5)}.e2{background:hsla(150,55%,45%,.4)}.e3{background:hsla(210,90%,60%,.4)}.e4{background:hsla(330,80%,60%,.4)}.e5{background:hsla(28,95%,55%,.45)}
 @keyframes okp{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .cmpi{display:inline-block;vertical-align:middle;border:2px solid var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 10px;margin:0 2px;line-height:1.35;font-weight:600;min-width:9ch;animation:slide .35s ease}
@@ -157,11 +163,8 @@ window.TRAINER = {
     { id: "all", label: "Alle", pick: 0 }
   ],
   rules: {
-    pos_sg_pl: "<b>mi, tu:</b> Vor einem einzelnen Nomen stehen mi oder tu, vor mehreren mis oder tus. Beispiel: (yo) mi libro, mis libros.",
-    pos_genero: "<b>nuestro, vuestro:</b> Diese Formen passen sich Zahl und Geschlecht des Nomens an. Beispiel: (nosotros) nuestra casa, nuestros libros.",
-    su: "<b>su:</b> Su steht bei einer einzelnen Sache, sus bei mehreren. Es kann sein, ihr, Ihr oder ihr Plural bedeuten. Beispiel: (ellos) su casa, sus casas.",
-    dem: "<b>este, esta:</b> Dieser Begleiter passt sich Zahl und Geschlecht des Nomens an. Beispiel: este libro, estas camisetas.",
-    esto: "<b>esto:</b> Esto ist neutral und steht ohne Nomen. Beispiel: ¿Qué es esto?"
+    poss: "<b>Besitzwörter:</b> yo: mi, mis · tú: tu, tus · él, ella, usted, ellos: su, sus · nosotros: nuestro, nuestra, nuestros, nuestras · vosotros: vuestro, vuestra, vuestros, vuestras. Bei mi, tu und su zählt nur ein oder mehrere Dinge, bei nuestro und vuestro auch das Geschlecht des Nomens.",
+    dem: "<b>Hinweiswörter:</b> este, esta, estos, estas stehen vor einem Nomen und passen sich Zahl und Geschlecht an (este libro, estas camisetas). Esto steht ohne Nomen und ist neutral (¿Qué es esto?)."
   },
   items: [
     {
@@ -171,7 +174,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: ich",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ hermanos estudian en Madrid.",
@@ -180,7 +183,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrzahl",
       hint: "Der Besitzer spricht über sich selbst.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ habitación tiene una ventana grande.",
@@ -189,7 +192,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Zimmer",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ libros están en la mesa.",
@@ -198,7 +201,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrere Bücher",
       hint: "Der Besitzer spricht über sich selbst.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ padre trabaja en un hospital.",
@@ -207,7 +210,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: du",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ primas viven cerca.",
@@ -216,7 +219,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrzahl",
       hint: "Der Besitzer wird direkt angesprochen.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ chaqueta es azul.",
@@ -225,7 +228,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Kleidungsstück",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ zapatos son nuevos.",
@@ -234,7 +237,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Mehrere Schuhe",
       hint: "Der Besitzer wird direkt angesprochen.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ uniforme está limpio.",
@@ -243,7 +246,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Kleidungsstück",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ cuadernos están en la mochila.",
@@ -252,7 +255,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Der Besitzer wird direkt angesprochen.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(yo) ___ abuelos viven en Valencia.",
@@ -261,7 +264,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen steht im Plural.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(tú) ___ mochila es verde.",
@@ -270,7 +273,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Ein Schulgegenstand",
       hint: "Das Nomen steht im Singular.",
-      rule: "pos_sg_pl"
+      rule: "poss"
     },
     {
       q: "(él) ___ hermana estudia medicina.",
@@ -279,7 +282,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: er",
       hint: "Es geht um eine einzelne Person aus der Familie.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ella) ___ padres viven en Zaragoza.",
@@ -288,7 +291,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzerin: sie",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(usted) ___ casa es muy bonita.",
@@ -297,7 +300,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Höfliche Anrede",
       hint: "Das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ellos) ___ padre es médico.",
@@ -306,7 +309,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzer: sie",
       hint: "Die Besitzer sind mehrere Personen; das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ellas) ___ camisetas son blancas.",
@@ -315,7 +318,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzerinnen: sie",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ustedes) ___ habitación está ordenada.",
@@ -324,7 +327,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Höfliche Anrede",
       hint: "Die Besitzer werden mit ustedes angesprochen; das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(él) ___ pantalones son negros.",
@@ -333,7 +336,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ella) ___ colegio está en el centro.",
@@ -342,7 +345,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Besitzerin: sie",
       hint: "Das Nomen steht im Singular.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ellos) ___ hijas van a clase.",
@@ -351,7 +354,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(ustedes) ___ libros están en la mesa.",
@@ -360,7 +363,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Das Nomen steht im Plural.",
-      rule: "su"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ casa tiene un balcón.",
@@ -369,7 +372,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Wohnung",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ hermanos son altos.",
@@ -378,7 +381,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ madre cocina muy bien.",
@@ -387,7 +390,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ cuadernos están en clase.",
@@ -396,7 +399,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ chaquetas son rojas.",
@@ -405,7 +408,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen ist weiblich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(nosotros) ___ piso es pequeño.",
@@ -414,7 +417,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Wohnung",
       hint: "Das Nomen ist männlich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ habitación es luminosa.",
@@ -423,7 +426,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Wohnung",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ padres trabajan en Madrid.",
@@ -432,7 +435,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Familie",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ camiseta está en el armario.",
@@ -441,7 +444,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ zapatos están limpios.",
@@ -450,7 +453,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Kleidung",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ profesora es simpática.",
@@ -459,7 +462,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schule",
       hint: "Das Nomen ist weiblich und steht im Singular.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "(vosotros) ___ libros son interesantes.",
@@ -468,7 +471,7 @@ window.TRAINER = {
       group: "posesivo",
       tag: "Schulsachen",
       hint: "Das Nomen ist männlich und steht im Plural.",
-      rule: "pos_genero"
+      rule: "poss"
     },
     {
       q: "___ libro está aquí, junto a mí.",
@@ -657,7 +660,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Hier fragst du nach etwas, ohne ein Nomen zu nennen.",
-      rule: "esto"
+      rule: "dem"
     },
     {
       q: "No sé qué es ___.",
@@ -666,7 +669,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Der Satz bezieht sich auf eine Sache, deren Name nicht genannt wird.",
-      rule: "esto"
+      rule: "dem"
     },
     {
       q: "¿Puedes mirar ___?",
@@ -675,7 +678,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Nach der Lücke folgt kein Nomen.",
-      rule: "esto"
+      rule: "dem"
     },
     {
       q: "___ es muy fácil.",
@@ -684,7 +687,7 @@ window.TRAINER = {
       group: "demostrativo",
       tag: "Ohne Nomen",
       hint: "Der Begleiter steht hier allein und verweist auf eine Sache.",
-      rule: "esto"
+      rule: "dem"
     }
   ]
 };
@@ -764,7 +767,8 @@ function buildTask(it){
 }
 function makeGap(it, gi){
   const ans = it.a[gi];
-  const opts = it.opts && it.opts[gi];
+  let opts = it.opts && it.opts[gi];
+  if(opts && it.ev && opts.length>2) opts = shuffle(opts);   // Lesetexte: Reihenfolge der Antworten jedes Mal neu mischen
   if(opts){
     const box=document.createElement("span"); box.className="choice gap"; box.setAttribute("role","group");
     let value="";
@@ -793,6 +797,35 @@ function makeGap(it, gi){
   gaps.push(g); return e;
 }
 
+/* Text anzeigen; mit marked=true werden die Belegstellen (ev) pro Frage farbig und nummeriert markiert */
+function passageHTML(it, marked){
+  const t=it.text, rs=[];
+  if(marked) (it.ev||[]).forEach((spans,gi)=>(spans||[]).forEach(s=>{ const i=t.indexOf(s); if(i>=0) rs.push({a:i,b:i+s.length,q:gi+1}); }));
+  rs.sort((x,y)=>x.a-y.a);
+  let out="", p=0;
+  rs.forEach(r=>{
+    if(r.a<p) return;
+    out+=esc(t.slice(p,r.a))+'<mark class="ev e'+((r.q-1)%5+1)+'">'+esc(t.slice(r.a,r.b))+'<sup>'+r.q+'</sup></mark>';
+    p=r.b;
+  });
+  out+=esc(t.slice(p));
+  return out.split("\n").filter(x=>x.trim()).map(x=>"<p>"+x+"</p>").join("");
+}
+/* Nach dem Prüfen (Lesetexte): richtige Antwort grün zeigen, Belegstellen im Text markieren, bei jeder Frage, auch bei richtigen */
+function review(){
+  const it=item(); if(!it.ev) return;
+  gaps.forEach((g,gi)=>{
+    if(g.kind!=="choice") return;
+    [...g.el.children].forEach(b=>b.classList.toggle("right", g.ans.includes(b.textContent)));
+    const nx=g.el.nextElementSibling;
+    if(!(nx && nx.classList.contains("chip"))){
+      const c=document.createElement("span"); c.className="chip e"+(gi%5+1); c.textContent="Textstelle "+(gi+1); g.el.after(c);
+    }
+  });
+  const ps=$("passage"); ps.innerHTML=passageHTML(it,true);
+  ps.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+
 function gotoPos(p){
   pos=p; helped=false; solved=false; checked=false; tipLevel=0;
   const it=item();
@@ -801,7 +834,7 @@ function gotoPos(p){
   hn.innerHTML="Hinweis: "+esc(it.hint)+(it.de?'<span class="de">'+esc(it.de)+'</span>':"");
   const r=$("rule"); r.classList.remove("show"); r.innerHTML=T.rules[it.rule]||"";
   const ps=$("passage");
-  if(it.text){ ps.hidden=false; ps.innerHTML=it.text.split(/\n+/).map(t=>"<p>"+esc(t)+"</p>").join(""); }
+  if(it.text){ ps.hidden=false; ps.innerHTML=passageHTML(it,false); }
   else { ps.hidden=true; ps.innerHTML=""; }
   buildTask(it);
   setMsg(gaps.some(g=>g.kind==="input") ? "Mit Enter springst du zur nächsten Lücke, im letzten Feld wird geprüft." : "Wähle bei jeder Frage eine Antwort und klick auf Prüfen.","info");
@@ -838,6 +871,14 @@ function check(){
   });
   if(allOk){ win(); return; }
   if(streak>0){ streak=0; flashStreak(); }
+  if(item().ev){   // Lesetext: Aufgabe ist beendet, Lösung und Belegstellen werden gezeigt
+    solved=true; checked=true;
+    const key=String(order[pos]); if(!done[key]) done[key]="helped";
+    lockAll(); review(); updateStats(); save();
+    const left=order.filter(i=>!done[String(i)]).length;
+    setMsg("Grün umrandet = richtige Antwort, rot = deine falsche Wahl. Im Text sind die passenden Stellen mit der Nummer der Frage markiert."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
+    return;
+  }
   checked=true; updateStats();
   setMsg("Rote Lücken sind falsch, die Serie startet neu. Leertaste = nächste Aufgabe. Zum Verbessern in die rote Lücke klicken oder Enter drücken.","bad");
   if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
@@ -848,9 +889,9 @@ function win(){
   if(!helped){ streak++; done[key]="ok"; if(streak>best) best=streak; }
   else if(!done[key]) done[key]="helped";
   gaps.forEach(g=>{ if(!g.el.classList.contains("hint")) g.el.classList.add("ok"); });
-  lockAll();
+  lockAll(); review();
   const left=order.filter(i=>!done[String(i)]).length;
-  setMsg((helped?"Geschafft, aber mit Hilfe. Zählt für die Serie nicht.":"Richtig! "+streak+" in Folge.")+(left?" Leertaste = nächste Aufgabe.":""),"ok");
+  setMsg((helped?"Geschafft, aber mit Hilfe. Zählt für die Serie nicht.":"Richtig! "+streak+" in Folge.")+(item().ev?" Die Textstellen sind markiert: Hast du sie gefunden oder geraten?":"")+(left?" Leertaste = nächste Aufgabe.":""),"ok");
   updateStats(); save(); flashStreak();
   if(!helped) celebrate(streak);
   if(!left) setTimeout(()=>{ banner("Runde geschafft!"); confetti(260); setMsg("Runde geschafft! Starte oben eine neue Runde oder wähle einen anderen Modus.","ok"); },900);
@@ -893,7 +934,7 @@ function showSolution(){
   $("badge").classList.add("on"); $("hint").classList.add("show"); $("rule").classList.add("show");
   helped=true; solved=true; streak=0; flashStreak();
   const key=String(order[pos]); if(!done[key]) done[key]="helped";
-  lockAll(); $("bSolve").disabled=true;
+  lockAll(); review(); $("bSolve").disabled=true;
   const left=order.filter(i=>!done[String(i)]).length;
   setMsg("Lösung angezeigt. Die Serie startet neu."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
   updateStats(); save();
