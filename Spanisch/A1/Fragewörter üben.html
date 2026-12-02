@@ -1275,9 +1275,14 @@ function check(){
     setMsg("Grün umrandet = richtige Antwort, rot = deine falsche Wahl. Im Text sind die passenden Stellen mit der Nummer der Frage markiert."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
     return;
   }
-  checked=true; updateStats();
-  setMsg("Rote Lücken sind falsch, die Serie startet neu. Leertaste = nächste Aufgabe. Zum Verbessern in die rote Lücke klicken oder Enter drücken.","bad");
-  if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
+  // Falsch: sofort die richtige Antwort gegenüber deiner Eingabe zeigen (ohne erst Tipps zu klicken), die Aufgabe ist beendet
+  gaps.forEach(g=>{ if(!g.el.classList.contains("hint") && !isRight(g)) reveal(g); });
+  $("badge").classList.add("on"); $("hint").classList.add("show"); $("rule").classList.add("show");
+  solved=true; checked=true;
+  const key=String(order[pos]); if(!done[key]) done[key]="helped";
+  lockAll(); $("bSolve").disabled=true; updateStats(); save();
+  const left=order.filter(i=>!done[String(i)]).length;
+  setMsg("Falsch. Gelb siehst du die richtige Form und deine Eingabe, der abweichende Teil ist fett. Die Serie startet neu."+(left?" Leertaste = nächste Aufgabe.":""),"bad");
 }
 function win(){
   solved=true;
