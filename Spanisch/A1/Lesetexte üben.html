@@ -1105,7 +1105,8 @@ function makeGap(it, gi){
     ev.preventDefault();
     const inputs=gaps.filter(x=>x.kind==="input" && !x.el.disabled && !x.el.readOnly).map(x=>x.el);
     const at=inputs.indexOf(e);
-    if(at>=0 && at<inputs.length-1) inputs[at+1].focus(); else check();
+    if(at>=0 && at<inputs.length-1) inputs[at+1].focus();
+    else { ev.stopPropagation(); check(); }   // erster Enter prüft nur; der Enter-Druck darf nicht gleich auch "nächste Aufgabe" auslösen
   });
   gaps.push(g); return e;
 }
