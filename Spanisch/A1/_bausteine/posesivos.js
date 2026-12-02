@@ -1,7 +1,8 @@
 window.TRAINER = {
   id: "posesivos",
   title: "Possessiv und Demonstrativ üben",
-  intro: "Fülle die Lücken mit dem passenden Possessiv- oder Demonstrativbegleiter.",
+  intro: "Completa los huecos con el posesivo o el demostrativo correcto.",
+  introDe: "Fülle die Lücken mit dem passenden Possessiv- oder Demonstrativbegleiter.",
   keys: "áéíóúñü¿¡",
   modes: [
     { id: "mix", label: "Mix (20 zufällige)", pick: 20 },

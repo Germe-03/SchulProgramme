@@ -22,6 +22,7 @@ Das hat der Besitzer gesagt und als praktisch bezeichnet. Neue Programme richten
 
 **Ablauf**
 - Man sieht die Aufgabe, überlegt oder sagt die Antwort, klickt weiter und sieht dann die Lösung, um sich zu korrigieren. Noch ein Klick (oder die Leertaste) bringt die nächste Aufgabe.
+- Die Aufgabenstellung steht auf Spanisch, mit einfachen Wörtern aus dem Kurs (completa, rellena los huecos, escribe, lee, elige, conjuga). Ein Knopf «Auf Deutsch» zeigt die Übersetzung. Das zählt nicht als Hilfe und nicht als Fehler.
 - Die Aufgaben kommen per Zufall. Es wird nicht gespeichert, welche schon dran waren, wenn das nicht ausdrücklich gewünscht ist.
 - Genug Aufgaben einbauen (zum Beispiel rund 200 Uhrzeiten oder 100 Verben), notfalls zufällig erzeugen statt einzeln aufschreiben.
 - Man soll es einfach anklicken können, wie ein Spiel: Doppelklick am PC, ein Symbol auf dem Handy. Es muss auf dem Handy gut bedienbar sein.

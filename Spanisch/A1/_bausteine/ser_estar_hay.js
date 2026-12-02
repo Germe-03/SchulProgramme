@@ -1,7 +1,8 @@
 window.TRAINER = {
   id: "ser_estar_hay",
   title: "ser, estar, hay üben",
-  intro: "Setze das richtige Verb und die richtige Form ein.",
+  intro: "Completa con el verbo correcto y la forma correcta.",
+  introDe: "Setze das richtige Verb und die richtige Form ein.",
   keys: "áéíóúñü¿¡",
   modes: [
     { id: "mix", label: "Mix (20 zufällige)", pick: 20 },

@@ -22,7 +22,8 @@ if (!T || typeof T !== "object") { console.error("window.TRAINER fehlt."); proce
 const isStr = s => typeof s === "string" && s.trim().length > 0;
 if (!/^[a-z_]+$/.test(T.id || "")) errs.push("id muss aus a-z und _ bestehen.");
 if (!isStr(T.title)) errs.push("title fehlt.");
-if (!isStr(T.intro)) errs.push("intro fehlt.");
+if (!isStr(T.intro)) errs.push("intro (Aufgabenstellung auf Spanisch) fehlt.");
+if (!isStr(T.introDe)) errs.push("introDe (deutsche Übersetzung der Aufgabenstellung) fehlt.");
 if (typeof T.keys !== "string") errs.push("keys (Sonderzeichen-String) fehlt.");
 if (!T.rules || typeof T.rules !== "object" || !Object.keys(T.rules).length) errs.push("rules fehlt oder leer.");
 if (!Array.isArray(T.items)) { errs.push("items muss ein Array sein."); }

@@ -2,7 +2,8 @@
 window.TRAINER = {
  "id": "rutina",
  "title": "Tagesablauf üben",
- "intro": "Ergänze die Lücken mit der passenden spanischen Form, Uhrzeit oder Angabe zur Reihenfolge.",
+ "intro": "Completa los huecos con la forma correcta en español: verbo, hora o expresión de orden.",
+ "introDe": "Ergänze die Lücken mit der richtigen spanischen Form: Verb, Uhrzeit oder Angabe zur Reihenfolge.",
  "keys": "áéíóúñü¿¡",
  "modes": [
   {

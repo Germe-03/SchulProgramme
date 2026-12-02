@@ -1,7 +1,8 @@
 window.TRAINER = {
   id: "gustar",
   title: "gustar üben",
-  intro: "Fülle die Lücken ___ aus; schreibe kleingeschrieben und ohne Satzzeichen. (+) bedeutet: Ich mag es auch, (−) bedeutet: Ich mag es nicht.",
+  intro: "Rellena los huecos. Escribe con minúsculas y sin signos de puntuación. (+) significa: a mí también me gusta; (−) significa: a mí no me gusta.",
+  introDe: "Fülle die Lücken aus. Schreibe klein und ohne Satzzeichen. (+) bedeutet: Ich mag es auch; (−) bedeutet: Ich mag es nicht.",
   keys: "áéíóúñü¿¡",
   modes: [
     { id: "mix", label: "Mix (20 zufällige)", pick: 20 },

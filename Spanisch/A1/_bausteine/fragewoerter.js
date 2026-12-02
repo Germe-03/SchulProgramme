@@ -2,7 +2,8 @@
 window.TRAINER = {
  "id": "fragewoerter",
  "title": "Fragewörter üben",
- "intro": "Fülle die Lücken mit dem passenden Fragewort oder porque; achte auf die Akzente.",
+ "intro": "Rellena los huecos con la palabra interrogativa o con «porque». ¡Cuidado con los acentos!",
+ "introDe": "Fülle die Lücken mit dem passenden Fragewort oder mit porque aus. Achte auf die Akzente.",
  "keys": "áéíóúñü¿¡",
  "modes": [
   {

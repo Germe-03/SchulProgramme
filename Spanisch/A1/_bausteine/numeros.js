@@ -191,7 +191,8 @@
   window.TRAINER = {
     id: "numeros",
     title: "Zahlen üben",
-    intro: "Schreibe die Zahl als Wort oder die Ziffer; achte auf Kleinschreibung und Akzente.",
+    intro: "Escribe el número con letras o con cifras. Cuidado con las minúsculas y los acentos.",
+    introDe: "Schreibe die Zahl als Wort oder als Ziffer. Achte auf Kleinschreibung und Akzente.",
     keys: "áéíóúñü¿¡",
     modes: [
       { id: "mix", label: "Mix (20 zufällige)", pick: 20 },

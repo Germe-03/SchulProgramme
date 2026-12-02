@@ -1,7 +1,8 @@
 window.TRAINER = {
   "id": "lectura",
   "title": "Lesetexte üben",
-  "intro": "Lies den Text und wähle bei jeder Frage die richtige Antwort. Die Antworten stehen meist nicht wörtlich im Text: Du musst verstehen, was gemeint ist. Nach dem Prüfen siehst du die richtigen Antworten und im Text die Stellen, die dazu passen.",
+  "intro": "Lee el texto y elige la respuesta correcta para cada pregunta. Las respuestas no están escritas igual que en el texto: tienes que entender el sentido. Después de comprobar ves la solución y las partes del texto que ayudan.",
+  "introDe": "Lies den Text und wähle bei jeder Frage die richtige Antwort. Die Antworten stehen meist nicht wörtlich im Text: Du musst verstehen, was gemeint ist. Nach dem Prüfen siehst du die Lösung und die Stellen im Text, die dazu passen.",
   "keys": "áéíóúñü¿¡",
   "modes": [
     {
