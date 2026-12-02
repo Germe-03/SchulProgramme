@@ -49,6 +49,60 @@ window.TRAINER = {
   "porque": "<b>Grund:</b> por qué fragt nach einem Grund (zwei Wörter, Akzent); porque nennt einen Grund in der Antwort (ein Wort).",
   "allg": "<b>Weitere Fragewörter:</b> cómo fragt nach der Art und Weise, quién/quiénes nach Personen und cuándo nach der Zeit: ¿Cuándo sales?"
  },
+ "pools": {
+   "quecual": [
+     [
+       "Fragewörter",
+       [
+         "qué",
+         "cuál",
+         "cuáles"
+       ]
+     ]
+   ],
+   "cuanto": [
+     [
+       "Fragewörter",
+       [
+         "cuánto",
+         "cuánta",
+         "cuántos",
+         "cuántas"
+       ]
+     ]
+   ],
+   "porque": [
+     [
+       "Fragewörter",
+       [
+         "por qué",
+         "porque"
+       ]
+     ]
+   ],
+   "*": [
+     [
+       "Fragewörter",
+       [
+         "cómo",
+         "cuál",
+         "cuáles",
+         "cuánto",
+         "cuánta",
+         "cuántos",
+         "cuántas",
+         "dónde",
+         "adónde",
+         "qué",
+         "por qué",
+         "porque",
+         "quién",
+         "quiénes",
+         "cuándo"
+       ]
+     ]
+   ]
+ },
  "items": [
   {
    "q": "¿___ te llamas?",

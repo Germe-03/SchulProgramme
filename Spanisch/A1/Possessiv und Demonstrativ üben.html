@@ -81,6 +81,9 @@ mark.ev sup{font-size:.65em;font-weight:800;margin-left:2px}
 .cmpi .r{display:block;text-align:left;color:var(--green)}
 .cmpi .m{display:block;text-align:right;color:var(--red)}
 .cmpi b{font-weight:900}
+.pool{background:var(--blue-soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.95rem;animation:slide .35s ease}
+.pool .row{margin:3px 0}.pool .lbl{color:var(--muted);font-size:.8rem;font-weight:700;margin-right:6px}
+.pool .w{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 9px;margin:2px 4px 2px 0;font-weight:600}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .keys button{min-width:42px;height:42px;font:inherit;font-size:1.1rem;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--blue-soft);color:var(--blue);cursor:pointer;padding:0 8px;touch-action:manipulation}
 .keys button:hover{background:var(--card);border-color:var(--accent)}
@@ -127,6 +130,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
     <span class="badge" id="badge"></span>
     <p class="vhint" id="hint"></p>
     <div class="rule" id="rule"></div>
+    <div class="pool" id="pool" hidden></div>
     <div class="passage" id="passage" hidden></div>
     <div class="task" id="task"></div>
     <div class="keys" id="keys" aria-label="Sonderzeichen"></div>
@@ -135,6 +139,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
       <button class="b main" id="bCheck">Prüfen</button>
       <button class="b tip" id="bTip">Tipp</button>
       <button class="b tip" id="bRule">Regel zeigen</button>
+      <button class="b tip" id="bPool">Möglichkeiten</button>
       <button class="b" id="bSolve">Lösung zeigen</button>
     </div>
     <div class="btns">
@@ -165,6 +170,72 @@ window.TRAINER = {
   rules: {
     poss: "<b>Besitzwörter:</b> yo: mi, mis · tú: tu, tus · él, ella, usted, ellos: su, sus · nosotros: nuestro, nuestra, nuestros, nuestras · vosotros: vuestro, vuestra, vuestros, vuestras. Bei mi, tu und su zählt nur ein oder mehrere Dinge, bei nuestro und vuestro auch das Geschlecht des Nomens.",
     dem: "<b>Hinweiswörter:</b> este, esta, estos, estas stehen vor einem Nomen und passen sich Zahl und Geschlecht an (este libro, estas camisetas). Esto steht ohne Nomen und ist neutral (¿Qué es esto?)."
+  },
+  "pools": {
+    "pos": [
+      [
+        "Besitzwörter",
+        [
+          "mi",
+          "mis",
+          "tu",
+          "tus",
+          "su",
+          "sus",
+          "nuestro",
+          "nuestra",
+          "nuestros",
+          "nuestras",
+          "vuestro",
+          "vuestra",
+          "vuestros",
+          "vuestras"
+        ]
+      ]
+    ],
+    "dem": [
+      [
+        "Hinweiswörter",
+        [
+          "este",
+          "esta",
+          "estos",
+          "estas",
+          "esto"
+        ]
+      ]
+    ],
+    "*": [
+      [
+        "Besitzwörter",
+        [
+          "mi",
+          "mis",
+          "tu",
+          "tus",
+          "su",
+          "sus",
+          "nuestro",
+          "nuestra",
+          "nuestros",
+          "nuestras",
+          "vuestro",
+          "vuestra",
+          "vuestros",
+          "vuestras"
+        ]
+      ],
+      [
+        "Hinweiswörter",
+        [
+          "este",
+          "esta",
+          "estos",
+          "estas",
+          "esto"
+        ]
+      ]
+    ]
   },
   items: [
     {
@@ -832,6 +903,7 @@ function gotoPos(p){
   const bd=$("badge"); bd.classList.remove("on"); bd.textContent=it.tag;
   const hn=$("hint"); hn.classList.remove("show");
   hn.innerHTML="Hinweis: "+esc(it.hint)+(it.de?'<span class="de">'+esc(it.de)+'</span>':"");
+  $("pool").hidden=true; $("bPool").hidden=!poolFor(it);
   const r=$("rule"); r.classList.remove("show"); r.innerHTML=T.rules[it.rule]||"";
   const ps=$("passage");
   if(it.text){ ps.hidden=false; ps.innerHTML=passageHTML(it,false); }
@@ -927,6 +999,15 @@ function tip(){
   reveal(open[randInt(open.length)]);
   setMsg("Eine Lücke wurde gefüllt (gelb). Diese Aufgabe zählt nicht für die Serie.","info");
 }
+/* Möglichkeiten: Liste aller Wörter, die im aktuellen Modus als Antwort vorkommen können (zählt nicht als Hilfe) */
+const poolFor = it => { const P=T.pools; if(!P) return null; for(const k of [it.group, mode, "*"]) if(k in P) return P[k]; return null; };
+function showPool(){
+  const box=$("pool"), p=poolFor(item());
+  if(!p) return;
+  if(!box.hidden){ box.hidden=true; return; }
+  box.innerHTML=p.map(([l,ws])=>'<div class="row">'+(l?'<span class="lbl">'+esc(l)+':</span>':"")+ws.map(w=>'<span class="w">'+esc(w)+'</span>').join("")+'</div>').join("");
+  box.hidden=false;
+}
 function showRule(){ $("rule").classList.add("show"); if(!solved) helped=true; setMsg("Regel eingeblendet. Diese Aufgabe zählt nicht für die Serie.","info"); }
 function showSolution(){
   if(solved) return;
@@ -1020,7 +1101,7 @@ if(!T.keys) $("keys").hidden=true;
 /* ---------- Start ---------- */
 document.title=T.title; $("title").textContent=T.title; $("intro").textContent=T.intro;
 T.modes.forEach(m=>{ const b=document.createElement("button"); b.className="mode"; b.dataset.mode=m.id; b.textContent=m.label; b.onclick=()=>newRound(m.id); $("modes").appendChild(b); });
-$("bCheck").onclick=check; $("bTip").onclick=tip; $("bRule").onclick=showRule; $("bSolve").onclick=showSolution;
+$("bCheck").onclick=check; $("bTip").onclick=tip; $("bRule").onclick=showRule; $("bPool").onclick=showPool; $("bSolve").onclick=showSolution;
 $("bNext").onclick=nextTask; $("bRandom").onclick=randomTask; $("bReset").onclick=()=>newRound(mode); $("bClear").onclick=clearAll;
 $("accent").addEventListener("change",save);
 if(load()) gotoPos(pos); else newRound(T.modes[0].id);

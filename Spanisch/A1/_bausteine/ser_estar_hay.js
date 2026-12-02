@@ -18,6 +18,77 @@ window.TRAINER = {
     hay_estar: "<b>hay oder estar:</b> hay führt etwas ein; estar nennt den Ort von etwas Bestimmtem: Hay un museo. El museo está aquí.",
     formen: "<b>Formen:</b> ser: soy, eres, es, somos, sois, son; estar: estoy, estás, está, estamos, estáis, están."
   },
+  "pools": {
+    "serestar": [
+      [
+        "ser",
+        [
+          "soy",
+          "eres",
+          "es",
+          "somos",
+          "sois",
+          "son"
+        ]
+      ],
+      [
+        "estar",
+        [
+          "estoy",
+          "estás",
+          "está",
+          "estamos",
+          "estáis",
+          "están"
+        ]
+      ]
+    ],
+    "hayestar": [
+      [
+        "hay",
+        [
+          "hay"
+        ]
+      ],
+      [
+        "estar (Lage)",
+        [
+          "está",
+          "están"
+        ]
+      ]
+    ],
+    "*": [
+      [
+        "ser",
+        [
+          "soy",
+          "eres",
+          "es",
+          "somos",
+          "sois",
+          "son"
+        ]
+      ],
+      [
+        "estar",
+        [
+          "estoy",
+          "estás",
+          "está",
+          "estamos",
+          "estáis",
+          "están"
+        ]
+      ],
+      [
+        "hay",
+        [
+          "hay"
+        ]
+      ]
+    ]
+  },
   items: [
     { q: "El banco ___ al lado del hotel.", a: [["está"]], de: "Die Bank ist neben dem Hotel.", group: "estar_ort", tag: "Ort", hint: "Es geht um die Lage eines bestimmten Gebäudes.", rule: "alle" },
     { q: "Yo ___ de España.", a: [["soy"]], de: "Ich komme aus Spanien.", group: "ser", tag: "Herkunft", hint: "Die Person nennt, woher sie kommt.", rule: "alle" },

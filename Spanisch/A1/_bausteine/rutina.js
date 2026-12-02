@@ -48,6 +48,41 @@ window.TRAINER = {
   "a_las": "<b>Uhrzeit mit a:</b> Auf ¿A qué hora...? antwortet man mit a la una oder a las ocho; ergänze bei Bedarf de la mañana, de la tarde oder de la noche. Beispiel: Salgo a las ocho de la mañana.",
   "frec": "<b>Häufigkeit und Reihenfolge:</b> Häufig sind siempre, casi siempre, a menudo, a veces, nunca, todos los días und una vez a la semana; Abläufe ordnen primero, después, luego und al final. Beispiel: Primero desayuno y después me ducho."
  },
+ "pools": {
+   "reflexivo": [
+     [
+       "Reflexivpronomen",
+       [
+         "me",
+         "te",
+         "se",
+         "nos",
+         "os",
+         "se"
+       ]
+     ]
+   ],
+   "hora": null,
+   "frecuencia": [
+     [
+       "Häufigkeit",
+       [
+         "siempre",
+         "casi siempre",
+         "a menudo",
+         "a veces",
+         "nunca",
+         "todos los días",
+         "una vez a la semana",
+         "dos veces al día",
+         "primero",
+         "después",
+         "luego",
+         "al final"
+       ]
+     ]
+   ]
+ },
  "items": [
   {
    "q": "(levantarse) Yo ___ a las siete.",

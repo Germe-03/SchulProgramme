@@ -29,6 +29,7 @@ Das hat der Besitzer gesagt und als praktisch bezeichnet. Neue Programme richten
 **Hilfen**
 - Tipps in Stufen (Schild, Hinweis, Lücke füllen), dazu «Regel zeigen» und «Lösung zeigen». Wer Hilfe nimmt, bekommt für die Serie keinen Punkt.
 - «Regel zeigen» darf die Lösung nie verraten. Sie erklärt immer alle Möglichkeiten nebeneinander (zum Beispiel ser, estar und hay), damit man selbst überlegen muss.
+- Ein Knopf «Möglichkeiten» zeigt alle Wörter, die als Antwort infrage kommen (zum Beispiel alle Formen von ser, estar und hay oder alle este-Formen), damit man weiss, was überhaupt gemeint ist. Das zählt nicht als Hilfe, verrät aber nie die Lösung. Wo es nichts Sinnvolles zu zeigen gibt (zum Beispiel bei Uhrzeiten), erscheint der Knopf nicht.
 - Bei falschen Eingaben die eigene Eingabe mit der richtigen Form vergleichen und den abweichenden Teil fett zeigen.
 - Eine Leiste mit Sonderzeichen (á, é, ñ, ¿ …) und eine Serie «in Folge» mit kleinen Animationen sind erwünscht.
 

@@ -13,6 +13,72 @@ window.TRAINER = {
     poss: "<b>Besitzwörter:</b> yo: mi, mis · tú: tu, tus · él, ella, usted, ellos: su, sus · nosotros: nuestro, nuestra, nuestros, nuestras · vosotros: vuestro, vuestra, vuestros, vuestras. Bei mi, tu und su zählt nur ein oder mehrere Dinge, bei nuestro und vuestro auch das Geschlecht des Nomens.",
     dem: "<b>Hinweiswörter:</b> este, esta, estos, estas stehen vor einem Nomen und passen sich Zahl und Geschlecht an (este libro, estas camisetas). Esto steht ohne Nomen und ist neutral (¿Qué es esto?)."
   },
+  "pools": {
+    "pos": [
+      [
+        "Besitzwörter",
+        [
+          "mi",
+          "mis",
+          "tu",
+          "tus",
+          "su",
+          "sus",
+          "nuestro",
+          "nuestra",
+          "nuestros",
+          "nuestras",
+          "vuestro",
+          "vuestra",
+          "vuestros",
+          "vuestras"
+        ]
+      ]
+    ],
+    "dem": [
+      [
+        "Hinweiswörter",
+        [
+          "este",
+          "esta",
+          "estos",
+          "estas",
+          "esto"
+        ]
+      ]
+    ],
+    "*": [
+      [
+        "Besitzwörter",
+        [
+          "mi",
+          "mis",
+          "tu",
+          "tus",
+          "su",
+          "sus",
+          "nuestro",
+          "nuestra",
+          "nuestros",
+          "nuestras",
+          "vuestro",
+          "vuestra",
+          "vuestros",
+          "vuestras"
+        ]
+      ],
+      [
+        "Hinweiswörter",
+        [
+          "este",
+          "esta",
+          "estos",
+          "estas",
+          "esto"
+        ]
+      ]
+    ]
+  },
   items: [
     {
       q: "(yo) ___ madre vive en Sevilla.",

@@ -101,6 +101,16 @@ else {
   });
 }
 
+if (T.pools !== undefined) {
+  // Möglichkeiten-Knopf: pro Modus (oder "*") eine Liste aus [Beschriftung, [Wörter]]
+  const modeIds = new Set((T.modes || []).map(m => m.id));
+  Object.entries(T.pools).forEach(([k, v]) => {
+    if (k !== "*" && !modeIds.has(k) && !items.some(i => i.group === k)) errs.push(`pools["${k}"]: weder Modus noch Gruppe`);
+    if (v === null) return;
+    if (!Array.isArray(v) || !v.length || !v.every(l => Array.isArray(l) && typeof l[0] === "string" && Array.isArray(l[1]) && l[1].length && l[1].every(isStr))) errs.push(`pools["${k}"] muss eine Liste aus [Beschriftung, [Wörter]] sein`);
+  });
+}
+
 console.log(`${T.id}: ${items.length} Aufgaben, Gruppen: ` + Object.entries(groups).map(([g, c]) => `${g}=${c}`).join(", "));
 if (errs.length) { console.error("FEHLER:\n- " + errs.slice(0, 40).join("\n- ")); process.exit(1); }
 console.log("OK");

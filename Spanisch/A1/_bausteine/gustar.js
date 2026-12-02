@@ -16,6 +16,78 @@ window.TRAINER = {
     reac: "<b>Reaktionen:</b> también bedeutet «auch», tampoco «auch nicht», sí «doch» und no «nein/nicht»: —Me gusta. —A mí también.",
     betonung: "<b>Betonung und Klarheit:</b> a mí, a ti, a él, a ella, a nosotros und a vosotros betonen oder klären, wer gemeint ist: A mí me gusta el café."
   },
+  "pools": {
+    "form": [
+      [
+        "Verbform",
+        [
+          "gusta",
+          "gustan",
+          "interesa",
+          "interesan",
+          "encanta",
+          "encantan"
+        ]
+      ]
+    ],
+    "pron": [
+      [
+        "Pronomen",
+        [
+          "me",
+          "te",
+          "le",
+          "nos",
+          "os",
+          "les"
+        ]
+      ]
+    ],
+    "reac": [
+      [
+        "Reaktionen",
+        [
+          "también",
+          "tampoco",
+          "sí",
+          "no"
+        ]
+      ]
+    ],
+    "*": [
+      [
+        "Verbform",
+        [
+          "gusta",
+          "gustan",
+          "interesa",
+          "interesan",
+          "encanta",
+          "encantan"
+        ]
+      ],
+      [
+        "Pronomen",
+        [
+          "me",
+          "te",
+          "le",
+          "nos",
+          "os",
+          "les"
+        ]
+      ],
+      [
+        "Reaktionen",
+        [
+          "también",
+          "tampoco",
+          "sí",
+          "no"
+        ]
+      ]
+    ]
+  },
   items: [
     { q: "Me ___ el chocolate.", a: [["gusta"]], de: "Ich mag Schokolade.", group: "form", tag: "Einzahl oder Mehrzahl?", hint: "Achte darauf, ob das Nomen im Singular oder Plural steht.", rule: "form" },
     { q: "Te ___ las fresas.", a: [["gustan"]], de: "Du magst Erdbeeren.", group: "form", tag: "Einzahl oder Mehrzahl?", hint: "Achte auf die Endung des Nomens.", rule: "form" },
