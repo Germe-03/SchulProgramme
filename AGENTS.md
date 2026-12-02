@@ -16,6 +16,34 @@ Regeln für alle, die in diesem Repository arbeiten (Claude, Codex und andere Ag
 - Änderungen werden direkt auf `main` committet und gepusht.
 - Findet ein Agent einen weiteren Branch, legt er ihn nicht weiter an und meldet es dem Besitzer.
 
+## Wie Übungsprogramme sein sollen
+
+Das hat der Besitzer gesagt und als praktisch bezeichnet. Neue Programme richten sich danach.
+
+**Ablauf**
+- Man sieht die Aufgabe, überlegt oder sagt die Antwort, klickt weiter und sieht dann die Lösung, um sich zu korrigieren. Noch ein Klick (oder die Leertaste) bringt die nächste Aufgabe.
+- Die Aufgaben kommen per Zufall. Es wird nicht gespeichert, welche schon dran waren, wenn das nicht ausdrücklich gewünscht ist.
+- Genug Aufgaben einbauen (zum Beispiel rund 200 Uhrzeiten oder 100 Verben), notfalls zufällig erzeugen statt einzeln aufschreiben.
+- Man soll es einfach anklicken können, wie ein Spiel: Doppelklick am PC, ein Symbol auf dem Handy. Es muss auf dem Handy gut bedienbar sein.
+
+**Hilfen**
+- Tipps in Stufen (Schild, Hinweis, Lücke füllen), dazu «Regel zeigen» und «Lösung zeigen». Wer Hilfe nimmt, bekommt für die Serie keinen Punkt.
+- «Regel zeigen» darf die Lösung nie verraten. Sie erklärt immer alle Möglichkeiten nebeneinander (zum Beispiel ser, estar und hay), damit man selbst überlegen muss.
+- Bei falschen Eingaben die eigene Eingabe mit der richtigen Form vergleichen und den abweichenden Teil fett zeigen.
+- Eine Leiste mit Sonderzeichen (á, é, ñ, ¿ …) und eine Serie «in Folge» mit kleinen Animationen sind erwünscht.
+
+**Leseaufgaben und Auswahlfragen**
+- Die richtigen Antworten dürfen nicht wörtlich aus dem Text abgeschrieben werden können. Sie werden umschrieben (andere Wörter, Zahlen in Ziffern, etwas ausrechnen oder schliessen). Einzelne Wörter dürfen wörtlich sein.
+- Lange Antwortsätze, die man einfach im Text wiederfindet, sind schlecht. Falsche Antworten sollen glaubwürdig sein und auch Wörter aus dem Text benutzen.
+- Wahr/falsch gemischt halten, nicht fast immer dasselbe.
+- Nach dem Prüfen immer die richtige Antwort zeigen und im Text die passende Stelle markieren, und zwar bei jeder Frage, nicht nur bei den falschen. Man hat vielleicht geraten.
+
+## Arbeitsweise
+
+- In diesem Repo nach jeder Änderung committen und pushen, ohne Rückfrage.
+- Neue Programme bauen und im Browser ausprobieren, bevor man sagt, dass sie fertig sind.
+- Dem Besitzer kurz und in einfachem Deutsch berichten: was gemacht wurde, was geprüft ist, was nicht.
+
 ## Sonstiges
 
 - Texte und Kommentare auf Deutsch (Schweizer Rechtschreibung): immer Umlaute (ä, ö, ü), nie ein scharfes S (ß), stattdessen ss.
